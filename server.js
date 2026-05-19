@@ -64,25 +64,60 @@ app.post('/api/chat', async (req, res) => {
     }
   };
 
-  try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(requestBody)
-      }
-    );
+  const MODELS = [
+    'gemini-2.0-flash',
+    'gemini-2.0-flash-lite',
+    'gemini-flash-latest',
+  ];
 
-    if (!response.ok) {
-      const errBody = await response.text();
-      return res.status(502).json({ error: 'Gemini API error', details: errBody });
+  async function tryModel(model) {
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    console.log(`[API] Trying model: ${model}`);
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(requestBody)
+    });
+    return response;
+  }
+
+  try {
+    let response = null;
+    let lastErrBody = '';
+
+    for (const model of MODELS) {
+      response = await tryModel(model);
+      if (response.ok) {
+        console.log(`[API] Success with model: ${model}`);
+        break;
+      }
+      lastErrBody = await response.text();
+      const parsed = JSON.parse(lastErrBody);
+      const code = parsed?.error?.code;
+      console.error(`[API ERROR] model=${model} status=${response.status} code=${code}`);
+      if (code === 429 || code === 503) {
+        console.warn(`[API] Quota/overload on ${model}, trying next fallback...`);
+        response = null;
+        continue;
+      }
+      console.error(`[API ERROR] Non-retryable error: ${lastErrBody}`);
+      return res.status(502).json({ error: 'Gemini API error', details: lastErrBody });
+    }
+
+    if (!response) {
+      console.error('[API] All models exhausted quota.');
+      return res.status(429).json({
+        error: 'All Gemini models have exceeded their free-tier quota. Please enable billing at https://ai.google.dev or wait for the quota to reset.',
+        details: lastErrBody
+      });
     }
 
     const data = await response.json();
     const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '(No response)';
+    console.log(`[API] Reply OK (${reply.length} chars)`);
     res.json({ reply });
   } catch (err) {
+    console.error(`[INTERNAL ERROR] ${err.message}`);
     res.status(500).json({ error: 'Internal server error', details: err.message });
   }
 });
