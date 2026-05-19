@@ -251,6 +251,13 @@ async function submitAnalysis() {
     });
 
     const data = await res.json();
+    if (res.status === 429 || data.quota) {
+      showQuotaAlert(data.error);
+      btnNext.disabled = false;
+      btnBack.disabled = false;
+      btnNext.textContent = 'Refazer Análise ↺';
+      return;
+    }
     if (!res.ok) throw new Error(data.error || 'Erro do servidor');
 
     addTokOut(data.reply.length);
@@ -326,6 +333,32 @@ function renderAIResponse(text, f) {
     : `${f.nome} — Executive Analysis`;
 
   editor.innerHTML = `<div class="editor-section" id="doc-title"><h1>${title}</h1></div>` + renderMarkdown(text);
+}
+
+function showQuotaAlert(msg) {
+  const text = msg || '[AVISO DO COMITÊ] O volume de análises simultâneas está muito alto neste momento. Nossos diretores virtuais estão processando os dados e retornarão em 1 minuto. Por favor, aguarde ou tente clicar em \'Refazer Análise\' novamente.';
+  editor.innerHTML = `
+    <div style="
+      max-width:600px;
+      margin:32px auto;
+      background:#fffbeb;
+      border:1.5px solid #f59e0b;
+      border-left:5px solid #f59e0b;
+      border-radius:10px;
+      padding:20px 24px;
+      font-size:15px;
+      line-height:1.6;
+      color:#78350f;
+    ">
+      <div style="font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;color:#b45309;">
+        &#9888; Aviso do Comitê Executivo Virtual
+      </div>
+      <p>${text}</p>
+      <p style="margin-top:12px;font-size:12px;color:#92400e;opacity:0.8;">
+        Limite gratuito da API temporariamente atingido. O acesso será restaurado automaticamente.
+      </p>
+    </div>`;
+  editor.contentEditable = 'true';
 }
 
 function setEditorEmpty() {

@@ -21,7 +21,9 @@ const apiLimiter = rateLimit({
 app.use('/api/', apiLimiter);
 
 // ── Model Fallback Chain ──────────────────────────────────────────────────────
-const MODELS = ['gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-flash-latest'];
+const MODELS = ['gemini-1.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+
+const QUOTA_MSG = '[AVISO DO COMITÊ] O volume de análises simultâneas está muito alto neste momento. Nossos diretores virtuais estão processando os dados e retornarão em 1 minuto. Por favor, aguarde ou tente clicar em \'Refazer Análise\' novamente.';
 
 const LANG_LABELS = {
   'pt-BR': 'Português (Brasil)',
@@ -50,8 +52,11 @@ async function callGemini(apiKey, body) {
       lastErr = await res.text();
       const parsed = (() => { try { return JSON.parse(lastErr); } catch { return {}; } })();
       const code = parsed?.error?.code;
-      console.error(`[API ERROR] model=${model} status=${res.status} code=${code}`);
-      if (code !== 429 && code !== 503) break;
+      const status = parsed?.error?.status || '';
+      console.error(`[API ERROR] model=${model} status=${res.status} code=${code} status=${status}`);
+      const isQuota = code === 429 || res.status === 429 || status === 'RESOURCE_EXHAUSTED';
+      const isOverload = code === 503 || res.status === 503;
+      if (!isQuota && !isOverload) break;
       console.warn(`[API] Quota/overload on ${model}, falling back...`);
     } catch (err) {
       lastErr = err.message;
@@ -104,6 +109,8 @@ app.post('/api/chat', async (req, res) => {
     });
     res.json({ reply: text, model });
   } catch (err) {
+    const isQuota = /429|quota|RESOURCE_EXHAUSTED/i.test(err.message);
+    if (isQuota) return res.status(429).json({ error: QUOTA_MSG, quota: true });
     res.status(502).json({ error: err.message });
   }
 });
@@ -128,7 +135,8 @@ app.post('/api/ghost', async (req, res) => {
     });
     res.json({ completion: text.trim() });
   } catch (err) {
-    res.status(502).json({ error: err.message, completion: '' });
+    // Ghost text: fail silently on quota — don't interrupt the editor
+    res.status(200).json({ completion: '' });
   }
 });
 
