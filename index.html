@@ -1,253 +1,472 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Living Blueprint Engine</title>
+  <title>Motor de Blueprint Empresarial</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:         #090a0f;
-      --bg-panel:   #0d0e16;
-      --bg-card:    #12141e;
-      --bg-input:   #161824;
-      --border:     #1e2030;
-      --border-hi:  #2a2d45;
-      --accent:     #5b5ef4;
-      --accent-2:   #7c3aed;
-      --accent-glow:#5b5ef430;
-      --green:      #10b981;
-      --amber:      #f59e0b;
-      --red:        #ef4444;
-      --text-hi:    #e8eaf0;
-      --text-mid:   #8b90a8;
-      --text-lo:    #3d4060;
-      --ghost:      #3a3f5c;
+      --bg:           #f2f4fc;
+      --bg-panel:     #ffffff;
+      --bg-card:      #f7f8ff;
+      --bg-input:     #ffffff;
+      --border:       #dde0f0;
+      --border-hi:    #c5cadf;
+      --accent:       #4f46e5;
+      --accent-2:     #7c3aed;
+      --accent-light: #ede9fe;
+      --accent-dim:   #4f46e515;
+      --green:        #059669;
+      --amber:        #d97706;
+      --red:          #dc2626;
+      --text-hi:      #1a1d2e;
+      --text-mid:     #4a5178;
+      --text-lo:      #9499b8;
+      --ghost:        #b0b6d4;
+      --shadow:       0 1px 4px rgba(60,70,140,0.07);
+      --shadow-md:    0 4px 16px rgba(60,70,140,0.10);
     }
 
-    html, body { height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-hi); }
+    html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-hi); overflow: hidden; }
+
+    /* ── APP SHELL ── */
+    .app { display: flex; flex-direction: column; height: 100dvh; }
 
     /* ── TOP BAR ── */
-    .top-bar {
-      height: 48px;
+    .topbar {
+      height: 52px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      padding: 0 16px;
+      padding: 0 20px;
       gap: 12px;
-      z-index: 100;
       flex-shrink: 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
     }
 
     .tb-logo {
-      width: 26px; height: 26px;
+      width: 32px; height: 32px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-radius: 6px;
+      border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 900; color: #fff;
-      flex-shrink: 0;
+      font-size: 14px; font-weight: 900; color: #fff;
+      flex-shrink: 0; letter-spacing: -0.03em;
     }
 
-    .tb-brand { font-size: 13px; font-weight: 700; color: var(--text-hi); white-space: nowrap; letter-spacing: -0.01em; }
-    .tb-brand span { color: var(--text-lo); font-weight: 400; font-size: 11px; margin-left: 4px; }
+    .tb-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-hi);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
 
-    .tb-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+    .tb-title small {
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--text-lo);
+      margin-left: 6px;
+    }
+
+    .tb-div { width: 1px; height: 22px; background: var(--border); flex-shrink: 0; }
+    .tb-sp  { flex: 1; }
 
     .tb-select {
       background: var(--bg-card);
-      border: 1px solid var(--border-hi);
-      border-radius: 6px;
-      color: var(--text-hi);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text-mid);
       font-size: 12px;
       font-family: inherit;
-      padding: 4px 8px;
+      padding: 6px 10px;
       cursor: pointer;
       outline: none;
       transition: border-color 0.15s;
+      height: 34px;
     }
     .tb-select:focus { border-color: var(--accent); }
-    .tb-select option { background: var(--bg-card); }
-
-    .tb-spacer { flex: 1; }
+    .tb-select option { background: #fff; }
 
     .tb-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       background: var(--bg-card);
-      border: 1px solid var(--border-hi);
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
       color: var(--text-mid);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       font-family: inherit;
-      padding: 5px 12px;
+      padding: 0 14px;
+      height: 34px;
       cursor: pointer;
       transition: all 0.15s;
       white-space: nowrap;
-      letter-spacing: 0.02em;
     }
-    .tb-btn:hover { border-color: var(--accent); color: var(--text-hi); }
+    .tb-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+    .tb-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .tb-btn-primary:hover { background: #4338ca; border-color: #4338ca; color: #fff; }
 
     /* ── MAIN ── */
-    .app { display: flex; flex-direction: column; height: 100dvh; }
     .main { display: flex; flex: 1; overflow: hidden; }
 
-    /* ── LEFT PANEL — 40% ── */
-    .left-panel {
-      width: 40%;
-      min-width: 280px;
+    /* ── MOBILE TAB STRIP ── */
+    .mobile-tabs {
+      display: none;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .mtab {
+      flex: 1;
+      padding: 11px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-lo);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mtab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ── LEFT: WIZARD — 42% ── */
+    .wizard {
+      width: 42%;
+      min-width: 300px;
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .panel-scroll { flex: 1; overflow-y: auto; }
-    .panel-scroll::-webkit-scrollbar { width: 3px; }
-    .panel-scroll::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
-
-    /* Progress */
-    .progress-wrap {
-      padding: 14px 16px 10px;
+    /* Step track */
+    .step-track {
+      padding: 16px 20px 14px;
       border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
     }
 
-    .progress-meta {
+    .step-track-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      gap: 0;
     }
 
-    .progress-title {
-      font-size: 10px;
+    .stp {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .stp-circle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      flex-shrink: 0;
+      transition: all 0.25s;
+      border: 2px solid var(--border);
+      background: var(--bg-panel);
       color: var(--text-lo);
     }
+    .stp-circle.done   { background: var(--green); border-color: var(--green); color: #fff; }
+    .stp-circle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .progress-pct { font-size: 11px; font-weight: 700; color: var(--accent); }
+    .stp-line {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+    .stp-line.done { background: var(--green); }
 
-    .progress-track {
+    .stp-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-lo);
+      text-align: center;
+      margin-top: 5px;
+      line-height: 1.2;
+    }
+    .stp-label.active { color: var(--accent); }
+    .stp-label.done   { color: var(--green); }
+
+    .step-labels {
+      display: flex;
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+    .step-labels > div { flex: 1; }
+
+    /* Progress bar */
+    .progress-bar-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-bar-track {
+      flex: 1;
       height: 4px;
-      background: var(--bg-card);
-      border-radius: 10px;
+      background: var(--border);
+      border-radius: 4px;
       overflow: hidden;
     }
-
-    .progress-fill {
+    .progress-bar-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 10px;
+      border-radius: 4px;
       width: 0%;
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
+    }
+    .progress-bar-pct {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 32px;
+      text-align: right;
     }
 
-    /* Stage pills */
-    .stages {
+    /* Step viewport */
+    .step-viewport {
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+    }
+    .step-viewport::-webkit-scrollbar { width: 4px; }
+    .step-viewport::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .step {
+      display: none;
+      padding: 22px 22px 8px;
+      animation: fadeIn 0.2s ease;
+    }
+    .step.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-hi);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .step-instruction {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      background: var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Form fields */
+    .field-group { margin-bottom: 16px; }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-hi);
+      font-size: 15px;
+      font-family: inherit;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      -webkit-appearance: none;
+      resize: none;
+    }
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    .field-group textarea { min-height: 80px; line-height: 1.5; }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--red);
+      margin-top: 4px;
+      display: none;
+    }
+    .field-error.visible { display: block; }
+
+    /* Chips */
+    .chip-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
+      gap: 7px;
     }
 
-    .stage-pill {
+    .chip {
       display: flex;
+      align-items: center;
+      gap: 0;
+      cursor: pointer;
+    }
+
+    .chip input { display: none; }
+
+    .chip-label {
+      display: inline-flex;
       align-items: center;
       gap: 5px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 20px;
-      padding: 3px 10px;
-      font-size: 11px;
-      color: var(--text-lo);
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
       cursor: pointer;
       transition: all 0.15s;
       user-select: none;
+      line-height: 1;
     }
-
-    .stage-pill .dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--text-lo);
-      flex-shrink: 0;
-    }
-
-    .stage-pill.active {
+    .chip input:checked + .chip-label {
+      background: var(--accent-light);
       border-color: var(--accent);
-      color: var(--text-hi);
-    }
-
-    .stage-pill.active .dot { background: var(--green); box-shadow: 0 0 4px var(--green); }
-
-    /* Graph section */
-    .graph-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px 6px;
-    }
-
-    .graph-label {
-      font-size: 10px;
+      color: var(--accent);
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-lo);
     }
 
-    .graph-refresh {
-      background: none;
-      border: none;
-      color: var(--text-lo);
-      font-size: 12px;
+    /* Model cards */
+    .model-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .model-card {
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
-      transition: color 0.15s;
-      font-family: inherit;
     }
-    .graph-refresh:hover { color: var(--accent); }
+    .model-card input { display: none; }
 
-    #graph-container {
-      padding: 8px 16px 16px;
-      min-height: 200px;
-      overflow: hidden;
-    }
-
-    #graph-container svg {
-      width: 100% !important;
-      height: auto !important;
-      max-width: 100%;
-    }
-
-    #graph-container .node { cursor: pointer; }
-    #graph-container .node rect,
-    #graph-container .node polygon,
-    #graph-container .node circle {
-      transition: opacity 0.15s;
-    }
-    #graph-container .node:hover rect,
-    #graph-container .node:hover polygon,
-    #graph-container .node:hover circle { opacity: 0.75; }
-
-    .graph-error {
-      padding: 16px;
-      background: #1a0e0e;
-      border: 1px solid #3d1515;
+    .mc-inner {
+      display: block;
+      padding: 11px 13px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
       border-radius: 8px;
-      color: #f87171;
-      font-size: 12px;
-      line-height: 1.5;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .mc-inner:hover { border-color: var(--border-hi); }
+
+    .model-card input:checked + .mc-inner {
+      background: var(--accent-light);
+      border-color: var(--accent);
     }
 
-    /* ── RIGHT PANEL — 60% ── */
-    .right-panel {
+    .mc-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-hi);
+      margin-bottom: 2px;
+    }
+    .mc-desc {
+      display: block;
+      font-size: 11px;
+      color: var(--text-lo);
+      line-height: 1.3;
+    }
+    .model-card input:checked + .mc-inner .mc-title { color: var(--accent); }
+    .model-card input:checked + .mc-inner .mc-desc  { color: var(--accent); opacity: 0.75; }
+
+    /* Wizard nav */
+    .wizard-nav {
+      padding: 14px 22px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-back {
+      flex: 0 0 auto;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-mid);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 0 18px;
+      height: 42px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-back:hover { border-color: var(--border-hi); color: var(--text-hi); }
+    .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .btn-next {
+      flex: 1;
+      background: var(--accent);
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      height: 42px;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-next:hover { background: #4338ca; border-color: #4338ca; }
+    .btn-next:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-next.submit { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; }
+    .btn-next.submit:hover { opacity: 0.9; }
+
+    /* ── RIGHT: DOCUMENT — 58% ── */
+    .docpanel {
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -256,8 +475,8 @@
       min-width: 0;
     }
 
-    .editor-toolbar {
-      height: 40px;
+    .doc-toolbar {
+      height: 44px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -267,69 +486,89 @@
       flex-shrink: 0;
     }
 
-    .toolbar-label {
-      font-size: 11px;
+    .doc-toolbar-label {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-lo);
-      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
 
-    .toolbar-sep { flex: 1; }
+    .doc-spinner {
+      width: 14px; height: 14px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .doc-spinner.active { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .toolbar-btn {
-      background: none;
+    .doc-toolbar-sep { flex: 1; }
+
+    .doc-toolbar-btn {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      color: var(--text-lo);
-      font-size: 11px;
+      border-radius: 6px;
+      color: var(--text-mid);
+      font-size: 12px;
       font-family: inherit;
-      padding: 3px 9px;
+      padding: 5px 12px;
       cursor: pointer;
       transition: all 0.15s;
+      white-space: nowrap;
     }
-    .toolbar-btn:hover { border-color: var(--accent); color: var(--text-hi); }
+    .doc-toolbar-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Editor */
-    .editor-wrap {
+    /* Doc body */
+    .doc-body {
       flex: 1;
       overflow-y: auto;
-      padding: 32px 48px;
-      position: relative;
+      padding: 28px 40px;
     }
-
-    .editor-wrap::-webkit-scrollbar { width: 4px; }
-    .editor-wrap::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 4px; }
+    .doc-body::-webkit-scrollbar { width: 4px; }
+    .doc-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
     #editor {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
-      min-height: 100%;
+      min-height: 200px;
       outline: none;
-      font-size: 14px;
-      line-height: 1.75;
+      font-size: 15px;
+      line-height: 1.7;
       color: var(--text-hi);
       caret-color: var(--accent);
     }
 
     /* Editor typography */
-    #editor h1 { font-size: 22px; font-weight: 800; color: var(--text-hi); margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; letter-spacing: -0.02em; }
-    #editor h2 { font-size: 17px; font-weight: 700; color: var(--text-hi); margin: 22px 0 8px; letter-spacing: -0.01em; }
-    #editor h3 { font-size: 14px; font-weight: 600; color: #a5b4fc; margin: 16px 0 6px; }
-    #editor p { margin: 4px 0; color: var(--text-mid); }
-    #editor ul, #editor ol { padding-left: 20px; margin: 4px 0; color: var(--text-mid); }
-    #editor li { margin: 2px 0; }
+    #editor h1 { font-size: 22px; font-weight: 800; color: var(--text-hi); margin: 0 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border); letter-spacing: -0.02em; }
+    #editor h2 { font-size: 16px; font-weight: 700; color: var(--text-hi); margin: 24px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+    #editor h3 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 14px 0 5px; }
+    #editor p  { margin: 5px 0; color: var(--text-mid); }
+    #editor ul, #editor ol { padding-left: 20px; margin: 5px 0; color: var(--text-mid); }
+    #editor li { margin: 3px 0; }
     #editor strong { color: var(--text-hi); font-weight: 700; }
-    #editor em { color: #c4b5fd; }
-    #editor code { background: #0a0b10; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 12px; color: #a5b4fc; }
-    #editor hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
-    #editor table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-    #editor th { background: var(--bg-card); border: 1px solid var(--border); padding: 7px 12px; color: var(--text-mid); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
+    #editor em { color: var(--accent-2); }
+    #editor code { background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 12px; color: var(--accent); }
+    #editor hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+    #editor table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    #editor th { background: var(--bg-card); border: 1px solid var(--border); padding: 7px 12px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; color: var(--text-mid); }
     #editor td { border: 1px solid var(--border); padding: 7px 12px; color: var(--text-hi); vertical-align: top; }
-    #editor tr:nth-child(even) td { background: #0b0c14; }
+    #editor tr:nth-child(even) td { background: var(--bg-card); }
 
-    /* Section anchors */
-    .editor-section { scroll-margin-top: 32px; }
+    .editor-section { scroll-margin-top: 28px; }
+
+    /* Empty / loading states */
+    .doc-empty {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-lo);
+    }
+    .doc-empty .de-icon { font-size: 40px; margin-bottom: 14px; opacity: 0.35; }
+    .doc-empty p { font-size: 14px; line-height: 1.55; max-width: 320px; margin: 0 auto; }
 
     /* Ghost text */
     .ghost-text {
@@ -339,103 +578,104 @@
       font-style: italic;
     }
 
-    .ghost-hint {
-      position: fixed;
-      bottom: 44px;
-      right: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-hi);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 11px;
-      color: var(--text-lo);
+    .ghost-hint-bar {
       display: none;
-      z-index: 50;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: var(--accent-dim);
+      border-top: 1px solid var(--accent-light);
+      font-size: 12px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .ghost-hint-bar.visible { display: flex; }
+
+    .ghost-hint-bar kbd {
+      background: var(--accent-light);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
     }
 
-    .ghost-hint kbd {
-      background: var(--bg-input);
-      border: 1px solid var(--border-hi);
-      border-radius: 3px;
-      padding: 1px 5px;
-      font-size: 10px;
-      color: var(--text-mid);
+    /* Mermaid graph */
+    .graph-details {
+      max-width: 720px;
+      margin: 20px auto 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-panel);
     }
+
+    .graph-details summary {
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .graph-details summary:hover { background: var(--bg-card); }
+    .graph-details summary::marker { display: none; }
+    .graph-details summary::-webkit-details-marker { display: none; }
+
+    .graph-inner {
+      padding: 8px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    #graph-container svg { width: 100% !important; height: auto !important; }
+    #graph-container .node { cursor: pointer; }
+    #graph-container .node rect,
+    #graph-container .node polygon { transition: filter 0.15s; }
+    #graph-container .node:hover rect,
+    #graph-container .node:hover polygon { filter: brightness(0.85); }
+
+    .graph-error { padding: 12px; background: #fff5f5; border: 1px solid #fecaca; border-radius: 6px; color: #b91c1c; font-size: 12px; }
 
     /* Tokenomics bar */
-    .tokenomics-bar {
-      height: 36px;
+    .toko-bar {
+      height: 34px;
       background: var(--bg-panel);
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
-      padding: 0 20px;
-      gap: 16px;
+      padding: 0 18px;
+      gap: 14px;
       flex-shrink: 0;
     }
 
-    .toko-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      color: var(--text-lo);
-    }
-
-    .toko-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-    .toko-value { font-weight: 700; color: var(--text-mid); font-variant-numeric: tabular-nums; }
-    .toko-value.warn { color: var(--amber); }
-    .toko-value.ok { color: var(--green); }
-
-    .toko-sep { width: 1px; height: 14px; background: var(--border); }
-
+    .toko-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--text-lo); }
+    .toko-lbl  { font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+    .toko-val  { font-weight: 700; color: var(--text-mid); font-variant-numeric: tabular-nums; }
+    .toko-val.ok   { color: var(--green); }
+    .toko-val.warn { color: var(--amber); }
+    .toko-sep  { width: 1px; height: 12px; background: var(--border); }
     .toko-model { margin-left: auto; font-size: 10px; color: var(--text-lo); font-style: italic; }
-
-    /* Spinner */
-    .ghost-spinner {
-      display: none;
-      width: 10px; height: 10px;
-      border: 1.5px solid var(--border-hi);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      margin-left: 4px;
-    }
-    .ghost-spinner.active { display: inline-block; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ── MOBILE TOGGLE ── */
-    .mobile-toggle {
-      display: none;
-      position: fixed;
-      bottom: 60px;
-      right: 16px;
-      z-index: 200;
-      width: 46px; height: 46px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: none;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      box-shadow: 0 4px 20px var(--accent-glow);
-      transition: transform 0.15s;
-    }
-    .mobile-toggle:hover { transform: scale(1.08); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
-      .left-panel { width: 100%; border-right: none; position: absolute; top: 48px; left: 0; right: 0; bottom: 0; z-index: 10; }
-      .left-panel.hidden { display: none; }
-      .right-panel.hidden { display: none; }
-      .mobile-toggle { display: flex; align-items: center; justify-content: center; }
-      .editor-wrap { padding: 20px 16px; }
-      #editor { font-size: 15px; }
+      .mobile-tabs { display: flex; }
+      .wizard { width: 100%; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 5; border-right: none; }
+      .wizard.hidden { display: none; }
+      .docpanel.hidden { display: none; }
+      .doc-body { padding: 16px; }
     }
 
-    @media (max-width: 480px) {
-      .tb-brand span { display: none; }
-      .tb-btn { font-size: 10px; padding: 4px 8px; }
+    @media (max-width: 520px) {
+      .tb-title small { display: none; }
+      .doc-toolbar-btn { font-size: 11px; padding: 4px 8px; }
     }
   </style>
 </head>
@@ -443,126 +683,244 @@
 <div class="app">
 
   <!-- ── TOP BAR ── -->
-  <header class="top-bar">
+  <header class="topbar">
     <div class="tb-logo">&#9670;</div>
-    <span class="tb-brand" data-i18n="brand">Living Blueprint <span data-i18n="brandSub">Engine</span></span>
-    <div class="tb-divider"></div>
-    <select class="tb-select" id="workspace-selector">
-      <option value="startup" data-i18n-opt="wsStartup">Workspace: Startup Incubation</option>
-      <option value="ecommerce" data-i18n-opt="wsEcommerce">Workspace: E-Commerce Venture</option>
-      <option value="saas" data-i18n-opt="wsSaaS">Workspace: SaaS Platform</option>
-      <option value="fintech" data-i18n-opt="wsFintech">Workspace: FinTech Solution</option>
-    </select>
-    <div class="tb-spacer"></div>
+    <span class="tb-title">Blueprint <small>Motor Empresarial</small></span>
+    <div class="tb-div"></div>
     <select class="tb-select" id="language-selector">
-      <option value="pt-BR">PT-BR</option>
-      <option value="en-US" selected>EN-US</option>
+      <option value="pt-BR" selected>PT-BR</option>
+      <option value="en-US">EN-US</option>
       <option value="es-ES">ES</option>
       <option value="zh-CN">ZH-CN</option>
     </select>
-    <button class="tb-btn" id="export-btn" data-i18n="exportBtn">&#8595; Export Report</button>
+    <div class="tb-sp"></div>
+    <button class="tb-btn" id="speech-btn" title="Ouvir as instruções do passo atual em voz alta">
+      &#128266; <span id="speech-btn-label">Ouvir</span>
+    </button>
+    <button class="tb-btn tb-btn-primary" id="export-btn">&#8595; Baixar Relatório</button>
   </header>
+
+  <!-- MOBILE TAB STRIP -->
+  <div class="mobile-tabs">
+    <button class="mtab active" id="mtab-form">Formulário</button>
+    <button class="mtab" id="mtab-doc">Documento</button>
+  </div>
 
   <!-- ── MAIN ── -->
   <div class="main">
 
-    <!-- ── LEFT PANEL ── -->
-    <aside class="left-panel" id="left-panel">
-      <div class="panel-scroll">
+    <!-- ── WIZARD ── -->
+    <aside class="wizard" id="wizard">
 
-        <!-- Progress -->
-        <div class="progress-wrap">
-          <div class="progress-meta">
-            <span class="progress-title" data-i18n="progressTitle">Maturity Index</span>
-            <span class="progress-pct" id="progress-pct">0%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <!-- Step track -->
+      <div class="step-track">
+        <div class="step-track-row">
+          <div class="stp"><div class="stp-circle active" id="sc-1">1</div><div class="stp-line" id="sl-1"></div></div>
+          <div class="stp"><div class="stp-circle" id="sc-2">2</div><div class="stp-line" id="sl-2"></div></div>
+          <div class="stp"><div class="stp-circle" id="sc-3">3</div><div class="stp-line" id="sl-3"></div></div>
+          <div class="stp"><div class="stp-circle" id="sc-4">4</div><div class="stp-line" id="sl-4"></div></div>
+          <div class="stp"><div class="stp-circle" id="sc-5">5</div><div style="flex:1"></div></div>
         </div>
-
-        <!-- Stage Pills -->
-        <div class="stages" id="stages">
-          <div class="stage-pill" data-stage="0" data-section="section-1">
-            <span class="dot"></span><span data-i18n="stage0">Ideation</span>
-          </div>
-          <div class="stage-pill" data-stage="1" data-section="section-2">
-            <span class="dot"></span><span data-i18n="stage1">Legal</span>
-          </div>
-          <div class="stage-pill" data-stage="2" data-section="section-3">
-            <span class="dot"></span><span data-i18n="stage2">Infrastructure</span>
-          </div>
-          <div class="stage-pill" data-stage="3" data-section="section-4">
-            <span class="dot"></span><span data-i18n="stage3">Product</span>
-          </div>
-          <div class="stage-pill" data-stage="4" data-section="section-5">
-            <span class="dot"></span><span data-i18n="stage4">Market</span>
-          </div>
-          <div class="stage-pill" data-stage="5" data-section="section-6">
-            <span class="dot"></span><span data-i18n="stage5">Operations</span>
-          </div>
-          <div class="stage-pill" data-stage="6" data-section="section-7">
-            <span class="dot"></span><span data-i18n="stage6">Expansion</span>
-          </div>
+        <div class="step-labels" id="step-labels">
+          <div><div class="stp-label active" id="sl-lbl-1">Ideia</div></div>
+          <div><div class="stp-label" id="sl-lbl-2">Nicho</div></div>
+          <div><div class="stp-label" id="sl-lbl-3">Modelo</div></div>
+          <div><div class="stp-label" id="sl-lbl-4">Estrutura</div></div>
+          <div><div class="stp-label" id="sl-lbl-5">Objetivo</div></div>
         </div>
-
-        <!-- Mermaid Graph -->
-        <div class="graph-header">
-          <span class="graph-label" data-i18n="graphLabel">Process Flow — FSM</span>
-          <button class="graph-refresh" id="graph-refresh-btn" title="Re-render graph">&#8635;</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+          <span class="progress-bar-pct" id="progress-pct">0%</span>
         </div>
-        <div id="graph-container">
-          <div style="color:var(--text-lo);font-size:12px;padding:8px 0;">Rendering graph...</div>
-        </div>
-
-      </div>
-    </aside>
-
-    <!-- ── RIGHT PANEL ── -->
-    <section class="right-panel" id="right-panel">
-
-      <div class="editor-toolbar">
-        <span class="toolbar-label" data-i18n="editorLabel">Strategic Document</span>
-        <div class="toolbar-sep"></div>
-        <span class="ghost-spinner" id="ghost-spinner"></span>
-        <button class="toolbar-btn" id="translate-btn" data-i18n="translateBtn">&#9654; Translate Doc</button>
       </div>
 
-      <div class="editor-wrap" id="editor-wrap">
+      <!-- Step viewport -->
+      <div class="step-viewport" id="step-viewport">
+
+        <!-- PASSO 1 -->
+        <div class="step active" id="step-1">
+          <div class="step-num" id="lbl-step-1">Passo 1 de 5</div>
+          <h2 class="step-heading" id="lbl-heading-1">Sua Ideia</h2>
+          <p class="step-instruction" id="lbl-instr-1">
+            Vamos começar pelo início. Diga-nos o nome do seu negócio e, em poucas palavras, o que ele oferece ao mercado.
+          </p>
+
+          <div class="field-group">
+            <label for="f-nome">Nome do Negócio *</label>
+            <input type="text" id="f-nome" placeholder="Ex.: Minha Empresa LTDA" autocomplete="off" />
+            <div class="field-error" id="err-nome">Por favor, informe o nome do negócio.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="f-desc">O que seu negócio faz? *</label>
+            <textarea id="f-desc" placeholder="Em uma ou duas frases, explique o que você vende ou oferece..." rows="3"></textarea>
+            <div class="field-error" id="err-desc">Por favor, descreva brevemente o negócio.</div>
+          </div>
+        </div>
+
+        <!-- PASSO 2 -->
+        <div class="step" id="step-2">
+          <div class="step-num" id="lbl-step-2">Passo 2 de 5</div>
+          <h2 class="step-heading" id="lbl-heading-2">Seu Nicho de Mercado</h2>
+          <p class="step-instruction" id="lbl-instr-2">
+            Selecione o setor em que seu negócio vai atuar. Clique em um dos cartões abaixo.
+          </p>
+          <div class="field-group">
+            <label>Setor de Atuação *</label>
+            <div class="chip-grid" id="chip-setor">
+              <label class="chip"><input type="radio" name="setor" value="Tecnologia"><span class="chip-label">Tecnologia</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Varejo"><span class="chip-label">Varejo</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Saúde"><span class="chip-label">Saúde</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Educação"><span class="chip-label">Educação</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Finanças"><span class="chip-label">Finanças</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Alimentação"><span class="chip-label">Alimentação</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Moda"><span class="chip-label">Moda</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Imóveis"><span class="chip-label">Imóveis</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Serviços"><span class="chip-label">Serviços</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Logística"><span class="chip-label">Logística</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Entretenimento"><span class="chip-label">Entretenimento</span></label>
+              <label class="chip"><input type="radio" name="setor" value="Outro"><span class="chip-label">Outro</span></label>
+            </div>
+            <div class="field-error" id="err-setor">Selecione um setor para continuar.</div>
+          </div>
+        </div>
+
+        <!-- PASSO 3 -->
+        <div class="step" id="step-3">
+          <div class="step-num" id="lbl-step-3">Passo 3 de 5</div>
+          <h2 class="step-heading" id="lbl-heading-3">Seu Modelo de Negócio</h2>
+          <p class="step-instruction" id="lbl-instr-3">
+            Como seu negócio vai gerar receita? Escolha o modelo que melhor descreve sua operação.
+          </p>
+          <div class="field-group">
+            <label>Modelo de Receita *</label>
+            <div class="model-grid" id="grid-modelo">
+              <label class="model-card"><input type="radio" name="modelo" value="B2B (Empresa para Empresa)"><span class="mc-inner"><span class="mc-title">B2B</span><span class="mc-desc">Vende para outras empresas</span></span></label>
+              <label class="model-card"><input type="radio" name="modelo" value="B2C (Empresa para Consumidor)"><span class="mc-inner"><span class="mc-title">B2C</span><span class="mc-desc">Vende direto ao consumidor</span></span></label>
+              <label class="model-card"><input type="radio" name="modelo" value="Marketplace"><span class="mc-inner"><span class="mc-title">Marketplace</span><span class="mc-desc">Conecta compradores e vendedores</span></span></label>
+              <label class="model-card"><input type="radio" name="modelo" value="SaaS / Assinatura"><span class="mc-inner"><span class="mc-title">SaaS / Assinatura</span><span class="mc-desc">Receita recorrente mensal</span></span></label>
+              <label class="model-card"><input type="radio" name="modelo" value="Produto Físico"><span class="mc-inner"><span class="mc-title">Produto Físico</span><span class="mc-desc">Fabrica ou revende produtos</span></span></label>
+              <label class="model-card"><input type="radio" name="modelo" value="Consultoria / Serviço"><span class="mc-inner"><span class="mc-title">Consultoria</span><span class="mc-desc">Vende expertise e serviços</span></span></label>
+            </div>
+            <div class="field-error" id="err-modelo">Escolha um modelo de negócio para continuar.</div>
+          </div>
+        </div>
+
+        <!-- PASSO 4 -->
+        <div class="step" id="step-4">
+          <div class="step-num" id="lbl-step-4">Passo 4 de 5</div>
+          <h2 class="step-heading" id="lbl-heading-4">Sua Estrutura</h2>
+          <p class="step-instruction" id="lbl-instr-4">
+            Informe o formato jurídico planejado e o tamanho atual da sua equipe.
+          </p>
+          <div class="field-group">
+            <label>Formato Jurídico *</label>
+            <div class="chip-grid" id="chip-juridico">
+              <label class="chip"><input type="radio" name="juridico" value="MEI"><span class="chip-label">MEI</span></label>
+              <label class="chip"><input type="radio" name="juridico" value="ME (Microempresa)"><span class="chip-label">ME</span></label>
+              <label class="chip"><input type="radio" name="juridico" value="LTDA"><span class="chip-label">LTDA</span></label>
+              <label class="chip"><input type="radio" name="juridico" value="S/A"><span class="chip-label">S/A</span></label>
+              <label class="chip"><input type="radio" name="juridico" value="Ainda não definido"><span class="chip-label">Indefinido</span></label>
+            </div>
+            <div class="field-error" id="err-juridico">Selecione o formato jurídico.</div>
+          </div>
+
+          <div class="field-group">
+            <label>Tamanho da Equipe *</label>
+            <div class="chip-grid" id="chip-equipe">
+              <label class="chip"><input type="radio" name="equipe" value="Somente eu"><span class="chip-label">Somente eu</span></label>
+              <label class="chip"><input type="radio" name="equipe" value="2 a 5 pessoas"><span class="chip-label">2–5 pessoas</span></label>
+              <label class="chip"><input type="radio" name="equipe" value="6 a 20 pessoas"><span class="chip-label">6–20 pessoas</span></label>
+              <label class="chip"><input type="radio" name="equipe" value="Mais de 20 pessoas"><span class="chip-label">+20 pessoas</span></label>
+            </div>
+            <div class="field-error" id="err-equipe">Informe o tamanho da equipe.</div>
+          </div>
+        </div>
+
+        <!-- PASSO 5 -->
+        <div class="step" id="step-5">
+          <div class="step-num" id="lbl-step-5">Passo 5 de 5</div>
+          <h2 class="step-heading" id="lbl-heading-5">Seu Objetivo</h2>
+          <p class="step-instruction" id="lbl-instr-5">
+            Qual é a principal meta do seu negócio para os próximos meses? Selecione e clique em "Enviar para Análise".
+          </p>
+          <div class="field-group">
+            <label>Objetivo Prioritário *</label>
+            <div class="chip-grid" id="chip-objetivo">
+              <label class="chip"><input type="radio" name="objetivo" value="Crescer rapidamente e ganhar mercado"><span class="chip-label">Crescer Rápido</span></label>
+              <label class="chip"><input type="radio" name="objetivo" value="Construir uma base sólida e lucrativa"><span class="chip-label">Base Sólida</span></label>
+              <label class="chip"><input type="radio" name="objetivo" value="Captar investimento externo"><span class="chip-label">Captar Investimento</span></label>
+              <label class="chip"><input type="radio" name="objetivo" value="Expandir para mercados internacionais"><span class="chip-label">Expansão Internacional</span></label>
+              <label class="chip"><input type="radio" name="objetivo" value="Automatizar e escalar operações"><span class="chip-label">Automatizar Operações</span></label>
+            </div>
+            <div class="field-error" id="err-objetivo">Selecione seu objetivo principal.</div>
+          </div>
+          <div class="field-group">
+            <label>Prazo *</label>
+            <div class="chip-grid" id="chip-prazo">
+              <label class="chip"><input type="radio" name="prazo" value="3 meses"><span class="chip-label">3 meses</span></label>
+              <label class="chip"><input type="radio" name="prazo" value="6 meses"><span class="chip-label">6 meses</span></label>
+              <label class="chip"><input type="radio" name="prazo" value="12 meses"><span class="chip-label">1 ano</span></label>
+              <label class="chip"><input type="radio" name="prazo" value="2 anos ou mais"><span class="chip-label">2+ anos</span></label>
+            </div>
+            <div class="field-error" id="err-prazo">Informe o prazo desejado.</div>
+          </div>
+        </div>
+
+      </div><!-- /step-viewport -->
+
+      <!-- Wizard nav -->
+      <div class="wizard-nav">
+        <button class="btn-back" id="btn-back" disabled>&#8592; Voltar</button>
+        <button class="btn-next" id="btn-next">Próximo Passo &#8594;</button>
+      </div>
+
+    </aside><!-- /wizard -->
+
+    <!-- ── DOCUMENT PANEL ── -->
+    <section class="docpanel" id="docpanel">
+
+      <div class="doc-toolbar">
+        <span class="doc-toolbar-label" id="doc-toolbar-label">Documento Estratégico</span>
+        <div class="doc-spinner" id="ghost-spinner"></div>
+        <div class="doc-toolbar-sep"></div>
+        <button class="doc-toolbar-btn" id="translate-btn">&#9654; Traduzir Documento</button>
+      </div>
+
+      <div class="doc-body" id="doc-body">
         <div id="editor" contenteditable="true" spellcheck="false"></div>
+
+        <!-- Graph -->
+        <details class="graph-details" id="graph-details">
+          <summary>&#128202; Fluxo do Negócio (Diagrama)</summary>
+          <div class="graph-inner">
+            <div id="graph-container"><span style="font-size:12px;color:var(--text-lo);">Aguardando análise para gerar o diagrama...</span></div>
+          </div>
+        </details>
       </div>
 
-      <div class="tokenomics-bar">
-        <div class="toko-item">
-          <span class="toko-label" data-i18n="tokoIn">IN</span>
-          <span class="toko-value" id="toko-in">0 tok</span>
-        </div>
+      <!-- Ghost hint -->
+      <div class="ghost-hint-bar" id="ghost-hint-bar">
+        <kbd>Tab</kbd> para aceitar a sugestão da IA
+        <button style="margin-left:auto;background:none;border:none;font-size:12px;color:var(--accent);cursor:pointer;" id="ghost-dismiss">&#10005;</button>
+      </div>
+
+      <!-- Tokenomics -->
+      <div class="toko-bar">
+        <div class="toko-item"><span class="toko-lbl">Entrada</span><span class="toko-val" id="toko-in">0 tok</span></div>
         <div class="toko-sep"></div>
-        <div class="toko-item">
-          <span class="toko-label" data-i18n="tokoOut">OUT</span>
-          <span class="toko-value" id="toko-out">0 tok</span>
-        </div>
+        <div class="toko-item"><span class="toko-lbl">Saída</span><span class="toko-val" id="toko-out">0 tok</span></div>
         <div class="toko-sep"></div>
-        <div class="toko-item">
-          <span class="toko-label" data-i18n="tokoCost">EST. COST</span>
-          <span class="toko-value ok" id="toko-cost">$0.000000</span>
-        </div>
+        <div class="toko-item"><span class="toko-lbl">Custo Est.</span><span class="toko-val ok" id="toko-cost">$0.000000</span></div>
         <div class="toko-sep"></div>
-        <div class="toko-item">
-          <span class="toko-label" data-i18n="tokoCtx">CTX WINDOW</span>
-          <span class="toko-value" id="toko-ctx">0 / 32k</span>
-        </div>
+        <div class="toko-item"><span class="toko-lbl">Janela CTX</span><span class="toko-val" id="toko-ctx">0 / 32k</span></div>
         <span class="toko-model" id="toko-model">gemini-2.0-flash</span>
       </div>
 
     </section>
-  </div>
 
-  <!-- Ghost hint -->
-  <div class="ghost-hint" id="ghost-hint"><kbd>Tab</kbd> <span data-i18n="ghostHint">to accept suggestion</span></div>
-
-  <!-- Mobile toggle -->
-  <button class="mobile-toggle" id="mobile-toggle" title="Toggle view">&#8644;</button>
-
-</div>
+  </div><!-- /main -->
+</div><!-- /app -->
 <script src="script.js"></script>
 </body>
 </html>

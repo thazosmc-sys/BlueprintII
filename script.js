@@ -1,619 +1,651 @@
-// ── i18n ─────────────────────────────────────────────────────────────────────
-const i18n = {
-  'pt-BR': {
-    brand: 'Motor de Blueprint', brandSub: 'Vivo',
-    wsStartup: 'Workspace: Incubação de Startup', wsEcommerce: 'Workspace: E-Commerce',
-    wsSaaS: 'Workspace: Plataforma SaaS', wsFintech: 'Workspace: Solução FinTech',
-    exportBtn: '↓ Exportar Relatório', translateBtn: '▶ Traduzir Doc',
-    editorLabel: 'Documento Estratégico', progressTitle: 'Índice de Maturidade',
-    graphLabel: 'Fluxo de Processo — FSM',
-    stage0: 'Ideação', stage1: 'Jurídico', stage2: 'Infraestrutura',
-    stage3: 'Produto', stage4: 'Mercado', stage5: 'Operações', stage6: 'Expansão',
-    tokoIn: 'ENT', tokoOut: 'SAÍ', tokoCost: 'CUSTO EST.', tokoCtx: 'JANELA CTX',
-    ghostHint: 'para aceitar sugestão',
-    sections: [
-      { id: 'section-1', heading: '## 1. Visão Geral do Negócio', placeholder: 'Descreva o modelo de negócio, proposta de valor central e o problema que resolve no mercado...' },
-      { id: 'section-2', heading: '## 2. Estrutura Jurídica e Compliance', placeholder: 'Defina o tipo societário, CNAE, enquadramento tributário e requisitos regulatórios...' },
-      { id: 'section-3', heading: '## 3. Infraestrutura e Produção', placeholder: 'Mapeie a arquitetura tecnológica, stack de produção, fornecedores críticos e SLAs...' },
-      { id: 'section-4', heading: '## 4. MVP e Desenvolvimento de Produto', placeholder: 'Defina o escopo mínimo viável, roadmap de features e critérios de validação de hipóteses...' },
-      { id: 'section-5', heading: '## 5. Planejamento de Go-To-Market', placeholder: 'Estruture os canais de aquisição, ICP, estratégia de pricing e metas de penetração...' },
-      { id: 'section-6', heading: '## 6. Operações e Escala', placeholder: 'Documente processos críticos, métricas OKR, estrutura de equipe e governança operacional...' },
-      { id: 'section-7', heading: '## 7. Estratégia de Expansão', placeholder: 'Projete os vetores de crescimento, mercados-alvo secundários e requisitos de capital para escala...' },
-    ],
-    graphDef: `graph LR
-    A([Ideação]):::n --> B([Jurídico]):::n
-    B --> C([Infra]):::n
-    C --> D([MVP]):::n
-    D --> E([Mercado]):::n
-    E --> F([Operações]):::n
-    F --> G([Expansão]):::n
-    classDef n fill:#12141e,stroke:#5b5ef4,color:#a5b4fc`,
-  },
-  'en-US': {
-    brand: 'Living Blueprint', brandSub: 'Engine',
-    wsStartup: 'Workspace: Startup Incubation', wsEcommerce: 'Workspace: E-Commerce Venture',
-    wsSaaS: 'Workspace: SaaS Platform', wsFintech: 'Workspace: FinTech Solution',
-    exportBtn: '↓ Export Report', translateBtn: '▶ Translate Doc',
-    editorLabel: 'Strategic Document', progressTitle: 'Maturity Index',
-    graphLabel: 'Process Flow — FSM',
-    stage0: 'Ideation', stage1: 'Legal', stage2: 'Infrastructure',
-    stage3: 'Product', stage4: 'Market', stage5: 'Operations', stage6: 'Expansion',
-    tokoIn: 'IN', tokoOut: 'OUT', tokoCost: 'EST. COST', tokoCtx: 'CTX WINDOW',
-    ghostHint: 'to accept suggestion',
-    sections: [
-      { id: 'section-1', heading: '## 1. Business Overview', placeholder: 'Describe the business model, core value proposition, and the market problem being solved...' },
-      { id: 'section-2', heading: '## 2. Legal Structure & Compliance', placeholder: 'Define corporate structure, regulatory requirements, licensing, and compliance obligations...' },
-      { id: 'section-3', heading: '## 3. Infrastructure & Production', placeholder: 'Map the technology architecture, production stack, critical vendors, and SLA requirements...' },
-      { id: 'section-4', heading: '## 4. MVP & Product Development', placeholder: 'Define the minimum viable scope, feature roadmap, and hypothesis validation criteria...' },
-      { id: 'section-5', heading: '## 5. Go-To-Market Planning', placeholder: 'Structure acquisition channels, ICP definition, pricing strategy, and market penetration targets...' },
-      { id: 'section-6', heading: '## 6. Operations & Scale', placeholder: 'Document critical processes, OKR metrics, team structure, and operational governance...' },
-      { id: 'section-7', heading: '## 7. Expansion Strategy', placeholder: 'Project growth vectors, secondary target markets, and capital requirements for scale...' },
-    ],
-    graphDef: `graph LR
-    A([Ideation]):::n --> B([Legal]):::n
-    B --> C([Infra]):::n
-    C --> D([MVP]):::n
-    D --> E([Market]):::n
-    E --> F([Operations]):::n
-    F --> G([Expansion]):::n
-    classDef n fill:#12141e,stroke:#5b5ef4,color:#a5b4fc`,
-  },
-  'es-ES': {
-    brand: 'Motor de Blueprint', brandSub: 'Vivo',
-    wsStartup: 'Workspace: Incubación Startup', wsEcommerce: 'Workspace: E-Commerce',
-    wsSaaS: 'Workspace: Plataforma SaaS', wsFintech: 'Workspace: Solución FinTech',
-    exportBtn: '↓ Exportar Informe', translateBtn: '▶ Traducir Doc',
-    editorLabel: 'Documento Estratégico', progressTitle: 'Índice de Madurez',
-    graphLabel: 'Flujo de Proceso — FSM',
-    stage0: 'Ideación', stage1: 'Legal', stage2: 'Infraestructura',
-    stage3: 'Producto', stage4: 'Mercado', stage5: 'Operaciones', stage6: 'Expansión',
-    tokoIn: 'ENT', tokoOut: 'SAL', tokoCost: 'COSTO EST.', tokoCtx: 'VENTANA CTX',
-    ghostHint: 'para aceptar sugerencia',
-    sections: [
-      { id: 'section-1', heading: '## 1. Visión General del Negocio', placeholder: 'Describa el modelo de negocio, propuesta de valor y el problema de mercado que resuelve...' },
-      { id: 'section-2', heading: '## 2. Estructura Jurídica y Compliance', placeholder: 'Defina el tipo societario, requisitos regulatorios y obligaciones de cumplimiento...' },
-      { id: 'section-3', heading: '## 3. Infraestructura y Producción', placeholder: 'Mapee la arquitectura tecnológica, stack de producción, proveedores críticos y SLAs...' },
-      { id: 'section-4', heading: '## 4. MVP y Desarrollo de Producto', placeholder: 'Defina el alcance mínimo viable, roadmap de funciones y criterios de validación...' },
-      { id: 'section-5', heading: '## 5. Planificación Go-To-Market', placeholder: 'Estructure canales de adquisición, ICP, estrategia de precios y metas de penetración...' },
-      { id: 'section-6', heading: '## 6. Operaciones y Escala', placeholder: 'Documente procesos críticos, métricas OKR, estructura de equipo y gobernanza...' },
-      { id: 'section-7', heading: '## 7. Estrategia de Expansión', placeholder: 'Proyecte vectores de crecimiento, mercados secundarios y requisitos de capital...' },
-    ],
-    graphDef: `graph LR
-    A([Ideación]):::n --> B([Legal]):::n
-    B --> C([Infra]):::n
-    C --> D([MVP]):::n
-    D --> E([Mercado]):::n
-    E --> F([Operaciones]):::n
-    F --> G([Expansión]):::n
-    classDef n fill:#12141e,stroke:#5b5ef4,color:#a5b4fc`,
-  },
-  'zh-CN': {
-    brand: '活体蓝图', brandSub: '引擎',
-    wsStartup: '工作区: 创业孵化', wsEcommerce: '工作区: 电商平台',
-    wsSaaS: '工作区: SaaS平台', wsFintech: '工作区: 金融科技',
-    exportBtn: '↓ 导出报告', translateBtn: '▶ 翻译文档',
-    editorLabel: '战略文档', progressTitle: '成熟度指数',
-    graphLabel: '流程图 — 有限状态机',
-    stage0: '构思', stage1: '法律', stage2: '基础设施',
-    stage3: '产品', stage4: '市场', stage5: '运营', stage6: '扩张',
-    tokoIn: '输入', tokoOut: '输出', tokoCost: '估算成本', tokoCtx: '上下文窗口',
-    ghostHint: '接受建议',
-    sections: [
-      { id: 'section-1', heading: '## 1. 业务概述', placeholder: '描述商业模式、核心价值主张以及所解决的市场问题...' },
-      { id: 'section-2', heading: '## 2. 法律结构与合规', placeholder: '定义公司类型、监管要求、许可证及合规义务...' },
-      { id: 'section-3', heading: '## 3. 基础设施与生产', placeholder: '绘制技术架构、生产技术栈、关键供应商及SLA要求...' },
-      { id: 'section-4', heading: '## 4. MVP与产品开发', placeholder: '定义最小可行范围、功能路线图及假设验证标准...' },
-      { id: 'section-5', heading: '## 5. 市场推广规划', placeholder: '构建获客渠道、ICP定义、定价策略及市场渗透目标...' },
-      { id: 'section-6', heading: '## 6. 运营与规模化', placeholder: '记录关键流程、OKR指标、团队结构及运营治理...' },
-      { id: 'section-7', heading: '## 7. 扩张战略', placeholder: '规划增长向量、次级目标市场及规模化资本要求...' },
-    ],
-    graphDef: `graph LR
-    A([构思]):::n --> B([法律]):::n
-    B --> C([基础设施]):::n
-    C --> D([MVP]):::n
-    D --> E([市场]):::n
-    E --> F([运营]):::n
-    F --> G([扩张]):::n
-    classDef n fill:#12141e,stroke:#5b5ef4,color:#a5b4fc`,
-  }
+// ── Step definitions (Portuguese-first, i18n-ready) ──────────────────────────
+const STEP_LABELS = {
+  'pt-BR': ['Ideia','Nicho','Modelo','Estrutura','Objetivo'],
+  'en-US': ['Idea','Niche','Model','Structure','Goal'],
+  'es-ES': ['Idea','Nicho','Modelo','Estructura','Objetivo'],
+  'zh-CN': ['构思','领域','模式','结构','目标'],
 };
 
-// ── Workspace DNA profiles ────────────────────────────────────────────────────
-const WORKSPACE_DNA = {
-  startup:   { title: 'Startup Incubation', domain: 'B2B SaaS, early-stage, Series A target' },
-  ecommerce: { title: 'E-Commerce Venture', domain: 'D2C retail, marketplace integration, omnichannel' },
-  saas:      { title: 'SaaS Platform',      domain: 'Enterprise SaaS, subscription, API-first' },
-  fintech:   { title: 'FinTech Solution',   domain: 'Regulated financial tech, Open Banking, compliance-heavy' },
+const STEP_HEADINGS = {
+  'pt-BR': ['Sua Ideia','Seu Nicho de Mercado','Seu Modelo de Negócio','Sua Estrutura','Seu Objetivo'],
+  'en-US': ['Your Idea','Your Market Niche','Your Business Model','Your Structure','Your Goal'],
+  'es-ES': ['Tu Idea','Tu Nicho de Mercado','Tu Modelo de Negocio','Tu Estructura','Tu Objetivo'],
+  'zh-CN': ['您的创意','您的市场领域','您的商业模式','您的结构','您的目标'],
 };
+
+const STEP_INSTRUCTIONS = {
+  'pt-BR': [
+    'Vamos começar pelo início. Diga-nos o nome do seu negócio e, em poucas palavras, o que ele oferece ao mercado.',
+    'Selecione o setor em que seu negócio vai atuar. Clique em um dos cartões abaixo.',
+    'Como seu negócio vai gerar receita? Escolha o modelo que melhor descreve sua operação.',
+    'Informe o formato jurídico planejado e o tamanho atual da sua equipe.',
+    'Qual é a principal meta do seu negócio para os próximos meses? Selecione e clique em "Enviar para Análise".',
+  ],
+  'en-US': [
+    'Let\'s start at the beginning. Tell us your business name and, in a few words, what it offers the market.',
+    'Select the sector in which your business will operate. Click one of the cards below.',
+    'How will your business generate revenue? Choose the model that best describes your operation.',
+    'Provide the planned legal structure and the current size of your team.',
+    'What is the main goal of your business for the coming months? Select and click "Submit for Analysis".',
+  ],
+  'es-ES': [
+    'Empecemos por el principio. Cuéntenos el nombre de su negocio y, en pocas palabras, qué ofrece al mercado.',
+    'Seleccione el sector en el que operará su negocio. Haga clic en una de las tarjetas.',
+    '¿Cómo generará ingresos su negocio? Elija el modelo que mejor describa su operación.',
+    'Indique la estructura jurídica planificada y el tamaño actual de su equipo.',
+    '¿Cuál es el objetivo principal de su negocio para los próximos meses? Seleccione y haga clic en "Enviar para Análisis".',
+  ],
+  'zh-CN': [
+    '让我们从头开始。请告诉我们您的企业名称，以及简要说明它向市场提供什么。',
+    '选择您的企业将要运营的行业领域。点击下面的卡片。',
+    '您的企业将如何创造收入？选择最能描述您业务运营的模式。',
+    '提供计划的法律结构和当前团队规模。',
+    '您企业未来几个月的主要目标是什么？选择后点击"提交分析"。',
+  ],
+};
+
+// ── Mermaid graph definitions ─────────────────────────────────────────────────
+function buildGraphDef(lang) {
+  const maps = {
+    'pt-BR': `graph LR\n    A([Ideação]):::n --> B([Jurídico]):::n\n    B --> C([Produto]):::n\n    C --> D([Mercado]):::n\n    D --> E([Operações]):::n\n    E --> F([Escala]):::n\n    classDef n fill:#ede9fe,stroke:#4f46e5,color:#3730a3`,
+    'en-US': `graph LR\n    A([Ideation]):::n --> B([Legal]):::n\n    B --> C([Product]):::n\n    C --> D([Market]):::n\n    D --> E([Operations]):::n\n    E --> F([Scale]):::n\n    classDef n fill:#ede9fe,stroke:#4f46e5,color:#3730a3`,
+    'es-ES': `graph LR\n    A([Ideación]):::n --> B([Legal]):::n\n    B --> C([Producto]):::n\n    C --> D([Mercado]):::n\n    D --> E([Operaciones]):::n\n    E --> F([Escala]):::n\n    classDef n fill:#ede9fe,stroke:#4f46e5,color:#3730a3`,
+    'zh-CN': `graph LR\n    A([构思]):::n --> B([法律]):::n\n    B --> C([产品]):::n\n    C --> D([市场]):::n\n    D --> E([运营]):::n\n    E --> F([扩张]):::n\n    classDef n fill:#ede9fe,stroke:#4f46e5,color:#3730a3`,
+  };
+  return maps[lang] || maps['en-US'];
+}
 
 // ── State ─────────────────────────────────────────────────────────────────────
-let currentLang      = 'en-US';
-let currentWorkspace = 'startup';
-let activeStages     = new Set();
-let sessionTokensIn  = 0;
-let sessionTokensOut = 0;
-let lastModel        = 'gemini-2.0-flash';
+let currentStep     = 1;
+const TOTAL_STEPS   = 5;
+let currentLang     = 'pt-BR';
+let sessionTokIn    = 0;
+let sessionTokOut   = 0;
+let lastModel       = 'gemini-2.0-flash';
+let ghostDebounce   = null;
+let ghostController = null;
+let ghostActive     = false;
+let speechActive    = false;
+let graphRendered   = false;
+let graphRenderN    = 0;
 
-// Ghost text state
-let ghostDebounce    = null;
-let ghostController  = null;
-let ghostActive      = false;
+// Collected form data
+const form = { nome:'', desc:'', setor:'', modelo:'', juridico:'', equipe:'', objetivo:'', prazo:'' };
 
-// ── DOM Refs ──────────────────────────────────────────────────────────────────
-const editor         = document.getElementById('editor');
-const editorWrap     = document.getElementById('editor-wrap');
-const langSelector   = document.getElementById('language-selector');
-const wsSelector     = document.getElementById('workspace-selector');
-const exportBtn      = document.getElementById('export-btn');
-const translateBtn   = document.getElementById('translate-btn');
-const graphContainer = document.getElementById('graph-container');
-const graphRefreshBtn= document.getElementById('graph-refresh-btn');
-const progressFill   = document.getElementById('progress-fill');
-const progressPct    = document.getElementById('progress-pct');
-const stagesEl       = document.getElementById('stages');
-const mobileToggle   = document.getElementById('mobile-toggle');
-const leftPanel      = document.getElementById('left-panel');
-const rightPanel     = document.getElementById('right-panel');
-const ghostHint      = document.getElementById('ghost-hint');
-const ghostSpinner   = document.getElementById('ghost-spinner');
-const tokoIn         = document.getElementById('toko-in');
-const tokoOut        = document.getElementById('toko-out');
-const tokoCost       = document.getElementById('toko-cost');
-const tokoCtx        = document.getElementById('toko-ctx');
-const tokoModel      = document.getElementById('toko-model');
+// ── DOM refs ──────────────────────────────────────────────────────────────────
+const langSel       = document.getElementById('language-selector');
+const exportBtn     = document.getElementById('export-btn');
+const speechBtn     = document.getElementById('speech-btn');
+const speechBtnLbl  = document.getElementById('speech-btn-label');
+const btnBack       = document.getElementById('btn-back');
+const btnNext       = document.getElementById('btn-next');
+const progressFill  = document.getElementById('progress-fill');
+const progressPct   = document.getElementById('progress-pct');
+const editor        = document.getElementById('editor');
+const docBody       = document.getElementById('doc-body');
+const graphContainer= document.getElementById('graph-container');
+const ghostSpinner  = document.getElementById('ghost-spinner');
+const ghostHintBar  = document.getElementById('ghost-hint-bar');
+const ghostDismiss  = document.getElementById('ghost-dismiss');
+const translateBtn  = document.getElementById('translate-btn');
+const tokoIn        = document.getElementById('toko-in');
+const tokoOut       = document.getElementById('toko-out');
+const tokoCost      = document.getElementById('toko-cost');
+const tokoCtx       = document.getElementById('toko-ctx');
+const tokoModel     = document.getElementById('toko-model');
+const mtabForm      = document.getElementById('mtab-form');
+const mtabDoc       = document.getElementById('mtab-doc');
+const wizard        = document.getElementById('wizard');
+const docpanel      = document.getElementById('docpanel');
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
   mermaid.initialize({
     startOnLoad: false,
-    theme: 'dark',
+    theme: 'base',
     themeVariables: {
-      darkMode: true,
-      background: '#090a0f',
-      primaryColor: '#12141e',
-      primaryBorderColor: '#5b5ef4',
-      primaryTextColor: '#a5b4fc',
-      lineColor: '#2a2d45',
-      edgeLabelBackground: '#090a0f',
+      primaryColor: '#ede9fe',
+      primaryBorderColor: '#4f46e5',
+      primaryTextColor: '#3730a3',
+      lineColor: '#a5b4fc',
+      background: '#ffffff',
       fontSize: '13px',
     },
     flowchart: { curve: 'basis', useMaxWidth: true },
   });
 
-  applyTranslations(currentLang);
-  populateEditor(currentLang);
-  renderGraph(currentLang);
+  setStep(1);
+  setEditorEmpty();
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
 });
 
-// ── i18n apply ────────────────────────────────────────────────────────────────
-function applyTranslations(lang) {
-  const t = i18n[lang] || i18n['en-US'];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    if (t[key] !== undefined) el.textContent = t[key];
-  });
-  // Update workspace option labels
-  document.querySelectorAll('[data-i18n-opt]').forEach(el => {
-    const key = el.dataset.i18nOpt;
-    if (t[key] !== undefined) el.textContent = t[key];
-  });
-  document.documentElement.lang = lang.split('-')[0];
-}
+// ── Step navigation ───────────────────────────────────────────────────────────
+function setStep(n) {
+  // Hide all steps
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('step-' + n);
+  if (el) el.classList.add('active');
 
-// ── Populate editor ───────────────────────────────────────────────────────────
-function populateEditor(lang) {
-  const t = i18n[lang] || i18n['en-US'];
-  const wsDNA = WORKSPACE_DNA[currentWorkspace] || WORKSPACE_DNA.startup;
+  // Update indicators
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const circle = document.getElementById('sc-' + i);
+    const line   = document.getElementById('sl-' + i);
+    const lbl    = document.getElementById('sl-lbl-' + i);
+    if (!circle) continue;
 
-  let html = `<div class="editor-section" id="doc-title"><h1>${wsDNA.title} — Strategic Blueprint</h1></div>`;
-
-  t.sections.forEach(s => {
-    html += `
-      <div class="editor-section" id="${s.id}">
-        <h2>${s.heading.replace('## ', '')}</h2>
-        <p class="placeholder-text" style="color:var(--text-lo);font-style:italic;">${s.placeholder}</p>
-      </div>`;
-  });
-
-  editor.innerHTML = html;
-
-  // Remove placeholder on first real input per section
-  editor.addEventListener('input', removePlaceholdersOnType, { once: true });
-}
-
-function removePlaceholdersOnType() {
-  document.querySelectorAll('.placeholder-text').forEach(el => {
-    if (!el.textContent.trim() || el === document.activeElement) {
-      el.remove();
-    }
-  });
-}
-
-// ── Mermaid graph render ──────────────────────────────────────────────────────
-let graphRenderCount = 0;
-
-async function renderGraph(lang) {
-  const t = i18n[lang] || i18n['en-US'];
-  const svgId = 'graph-svg-' + (++graphRenderCount);
-  graphContainer.innerHTML = '<div style="color:var(--text-lo);font-size:12px;padding:8px 0;animation: none;">Rendering...</div>';
-
-  try {
-    const { svg } = await mermaid.render(svgId, t.graphDef);
-    graphContainer.innerHTML = svg;
-    addGraphNodeHandlers();
-  } catch (err) {
-    console.error('[Mermaid] Render error:', err);
-    graphContainer.innerHTML = `
-      <div class="graph-error">
-        <strong>[GRAPH ERROR]</strong><br>
-        Syntax error in FSM definition. The chart structure could not be rendered.<br>
-        <small style="opacity:0.6;margin-top:4px;display:block;">${err.message?.slice(0, 80) || 'Unknown error'}</small>
-      </div>`;
-  }
-}
-
-function addGraphNodeHandlers() {
-  const t = i18n[currentLang] || i18n['en-US'];
-
-  // Build label → section ID map from stage pills
-  const nodeMap = {};
-  document.querySelectorAll('.stage-pill').forEach(pill => {
-    const label = pill.querySelector('span:last-child')?.textContent?.trim().toLowerCase();
-    if (label) nodeMap[label] = pill.dataset.section;
-  });
-
-  graphContainer.querySelectorAll('.node').forEach(node => {
-    node.style.cursor = 'pointer';
-    const labelEl = node.querySelector('span') || node.querySelector('p') || node;
-    const rawLabel = (labelEl.textContent || '').trim().toLowerCase();
-
-    // Find best matching section
-    let targetSection = null;
-    for (const [key, sectionId] of Object.entries(nodeMap)) {
-      if (rawLabel.includes(key) || key.includes(rawLabel)) {
-        targetSection = sectionId;
-        break;
-      }
+    const labels = STEP_LABELS[currentLang] || STEP_LABELS['pt-BR'];
+    if (lbl) {
+      lbl.textContent = labels[i - 1] || '';
+      lbl.className = 'stp-label ' + (i === n ? 'active' : i < n ? 'done' : '');
     }
 
-    node.addEventListener('click', () => {
-      if (targetSection) {
-        const el = document.getElementById(targetSection);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.style.outline = '1px solid var(--accent)';
-          setTimeout(() => el.style.outline = '', 1500);
-        }
-      }
-    });
-  });
-}
+    circle.className = 'stp-circle ' + (i < n ? 'done' : i === n ? 'active' : '');
+    circle.textContent = i < n ? '✓' : String(i);
 
-// ── Stage pills ───────────────────────────────────────────────────────────────
-stagesEl.addEventListener('click', e => {
-  const pill = e.target.closest('.stage-pill');
-  if (!pill) return;
-
-  const stage = pill.dataset.stage;
-  const sectionId = pill.dataset.section;
-
-  if (activeStages.has(stage)) {
-    activeStages.delete(stage);
-    pill.classList.remove('active');
-  } else {
-    activeStages.add(stage);
-    pill.classList.add('active');
+    if (line) line.className = 'stp-line ' + (i < n ? 'done' : '');
   }
 
-  updateProgress();
-
-  if (sectionId) {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-});
-
-function updateProgress() {
-  const total = document.querySelectorAll('.stage-pill').length;
-  const done  = activeStages.size;
-  const pct   = Math.round((done / total) * 100);
+  // Progress
+  const pct = Math.round(((n - 1) / TOTAL_STEPS) * 100);
   progressFill.style.width = pct + '%';
   progressPct.textContent  = pct + '%';
+
+  // Nav buttons
+  btnBack.disabled = n === 1;
+  if (n === TOTAL_STEPS) {
+    btnNext.textContent = 'Enviar para Análise ✦';
+    btnNext.className = 'btn-next submit';
+  } else {
+    btnNext.textContent = 'Próximo Passo →';
+    btnNext.className = 'btn-next';
+  }
+
+  currentStep = n;
 }
 
-// ── Language selector ─────────────────────────────────────────────────────────
-langSelector.addEventListener('change', () => {
-  currentLang = langSelector.value;
-  applyTranslations(currentLang);
-  renderGraph(currentLang);
-  // Update stage labels
-  const t = i18n[currentLang] || i18n['en-US'];
-  document.querySelectorAll('.stage-pill').forEach((pill, i) => {
-    const key = 'stage' + i;
-    const span = pill.querySelector('span:last-child');
-    if (span && t[key]) span.textContent = t[key];
+btnNext.addEventListener('click', () => {
+  if (!validateStep(currentStep)) return;
+  collectStep(currentStep);
+
+  if (currentStep < TOTAL_STEPS) {
+    setStep(currentStep + 1);
+    document.getElementById('step-viewport').scrollTop = 0;
+  } else {
+    submitAnalysis();
+  }
+});
+
+btnBack.addEventListener('click', () => {
+  if (currentStep > 1) {
+    setStep(currentStep - 1);
+    document.getElementById('step-viewport').scrollTop = 0;
+  }
+});
+
+// ── Validation ────────────────────────────────────────────────────────────────
+function validateStep(n) {
+  let ok = true;
+  const show = (id) => { const el = document.getElementById(id); if (el) el.classList.add('visible'); ok = false; };
+  const hide = (id) => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); };
+
+  if (n === 1) {
+    const nome = document.getElementById('f-nome').value.trim();
+    const desc = document.getElementById('f-desc').value.trim();
+    nome ? hide('err-nome') : show('err-nome');
+    desc ? hide('err-desc') : show('err-desc');
+  }
+  if (n === 2) {
+    document.querySelector('[name="setor"]:checked') ? hide('err-setor') : show('err-setor');
+  }
+  if (n === 3) {
+    document.querySelector('[name="modelo"]:checked') ? hide('err-modelo') : show('err-modelo');
+  }
+  if (n === 4) {
+    document.querySelector('[name="juridico"]:checked') ? hide('err-juridico') : show('err-juridico');
+    document.querySelector('[name="equipe"]:checked')   ? hide('err-equipe')   : show('err-equipe');
+  }
+  if (n === 5) {
+    document.querySelector('[name="objetivo"]:checked') ? hide('err-objetivo') : show('err-objetivo');
+    document.querySelector('[name="prazo"]:checked')    ? hide('err-prazo')    : show('err-prazo');
+  }
+  return ok;
+}
+
+function collectStep(n) {
+  if (n === 1) {
+    form.nome = document.getElementById('f-nome').value.trim();
+    form.desc = document.getElementById('f-desc').value.trim();
+  }
+  if (n === 2) form.setor   = document.querySelector('[name="setor"]:checked')?.value || '';
+  if (n === 3) form.modelo  = document.querySelector('[name="modelo"]:checked')?.value || '';
+  if (n === 4) {
+    form.juridico = document.querySelector('[name="juridico"]:checked')?.value || '';
+    form.equipe   = document.querySelector('[name="equipe"]:checked')?.value || '';
+  }
+  if (n === 5) {
+    form.objetivo = document.querySelector('[name="objetivo"]:checked')?.value || '';
+    form.prazo    = document.querySelector('[name="prazo"]:checked')?.value || '';
+  }
+}
+
+// ── Submit for AI analysis ────────────────────────────────────────────────────
+async function submitAnalysis() {
+  collectStep(5);
+
+  const prompt = buildPrompt(form, currentLang);
+  addTokIn(prompt.length);
+
+  // Show loading state
+  setEditorLoading();
+  if (window.innerWidth <= 768) showMobileDoc();
+
+  btnNext.disabled = true;
+  btnBack.disabled = true;
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: prompt, history: [], lang: currentLang })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Erro do servidor');
+
+    addTokOut(data.reply.length);
+    if (data.model) { lastModel = data.model; tokoModel.textContent = lastModel; }
+
+    renderAIResponse(data.reply, form);
+    renderGraph(currentLang);
+
+    // Update progress to 100%
+    progressFill.style.width = '100%';
+    progressPct.textContent  = '100%';
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
+      const c = document.getElementById('sc-' + i);
+      const l = document.getElementById('sl-lbl-' + i);
+      if (c) { c.className = 'stp-circle done'; c.textContent = '✓'; }
+      if (l) l.className = 'stp-label done';
+      const line = document.getElementById('sl-' + i);
+      if (line) line.className = 'stp-line done';
+    }
+
+  } catch (err) {
+    editor.innerHTML = `<p style="color:var(--red);font-weight:600;">[Erro] ${err.message}</p><p style="color:var(--text-mid);margin-top:8px;">Verifique sua chave de API e tente novamente.</p>`;
+  } finally {
+    btnNext.disabled = false;
+    btnBack.disabled = false;
+    btnNext.textContent = 'Refazer Análise ↺';
+  }
+}
+
+// ── Build prompt ──────────────────────────────────────────────────────────────
+function buildPrompt(f, lang) {
+  if (lang === 'pt-BR') return `Meu negócio se chama "${f.nome}". ${f.desc} Atuamos no setor de ${f.setor}. Modelo de receita: ${f.modelo}. Estrutura jurídica planejada: ${f.juridico}. Equipe: ${f.equipe}. Objetivo prioritário nos próximos ${f.prazo}: ${f.objetivo}. Faça uma análise executiva completa e estruturada em Markdown, cobrindo: viabilidade jurídica e tributária, modelo financeiro e margens, arquitetura de produto e tecnologia, estratégia de go-to-market, operações e gestão.`;
+  if (lang === 'es-ES') return `Mi negocio se llama "${f.nome}". ${f.desc} Operamos en el sector de ${f.setor}. Modelo de ingresos: ${f.modelo}. Estructura jurídica: ${f.juridico}. Equipo: ${f.equipe}. Objetivo prioritario en los próximos ${f.prazo}: ${f.objetivo}. Realice un análisis ejecutivo completo y estructurado en Markdown.`;
+  if (lang === 'zh-CN') return `我的企业名为"${f.nome}"。${f.desc} 我们在${f.setor}行业运营。收入模式：${f.modelo}。法律结构：${f.juridico}。团队：${f.equipe}。未来${f.prazo}的优先目标：${f.objetivo}。请提供完整的执行分析，用Markdown结构化呈现。`;
+  return `My business is called "${f.nome}". ${f.desc} We operate in the ${f.setor} sector. Revenue model: ${f.modelo}. Legal structure: ${f.juridico}. Team: ${f.equipe}. Priority goal for the next ${f.prazo}: ${f.objetivo}. Provide a complete executive analysis structured in Markdown, covering: legal & tax viability, financial model & margins, product & tech architecture, go-to-market strategy, operations & management.`;
+}
+
+// ── Render AI response ────────────────────────────────────────────────────────
+function renderMarkdown(raw) {
+  let h = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  h = h.replace(/```[\w]*\n?([\s\S]*?)```/g, (_,c) => `<pre><code>${c.trim()}</code></pre>`);
+  h = h.replace(/((?:\|[^\n]+\|\n?)+)/g, blk => {
+    const rows = blk.trim().split('\n').filter(r => r.trim());
+    let t = '<table>';
+    rows.forEach((row, i) => {
+      if (/^[\|\s\-:]+$/.test(row)) return;
+      const cells = row.split('|').slice(1,-1);
+      const tag = i === 0 ? 'th' : 'td';
+      t += '<tr>' + cells.map(c => `<${tag}>${c.trim()}</${tag}>`).join('') + '</tr>';
+    });
+    return t + '</table>';
   });
-});
-
-// ── Workspace selector ────────────────────────────────────────────────────────
-wsSelector.addEventListener('change', () => {
-  currentWorkspace = wsSelector.value;
-  populateEditor(currentLang);
-  activeStages.clear();
-  document.querySelectorAll('.stage-pill').forEach(p => p.classList.remove('active'));
-  updateProgress();
-});
-
-// ── Graph refresh ─────────────────────────────────────────────────────────────
-graphRefreshBtn.addEventListener('click', () => renderGraph(currentLang));
-
-// ── Ghost Text Engine ─────────────────────────────────────────────────────────
-function getContextAroundCursor() {
-  const selection = window.getSelection();
-  if (!selection.rangeCount) return null;
-
-  const range = selection.getRangeAt(0);
-  const preRange = range.cloneRange();
-  preRange.selectNodeContents(editor);
-  preRange.setEnd(range.endContainer, range.endOffset);
-  const textBefore = preRange.toString();
-
-  const paragraphs = textBefore.split(/\n+/).filter(p => p.trim().length > 5);
-  return paragraphs.slice(-2).join('\n');
+  h = h.replace(/^#### (.+)$/gm,'<h3>$1</h3>');
+  h = h.replace(/^### (.+)$/gm,'<h3>$1</h3>');
+  h = h.replace(/^## (.+)$/gm,'<h2>$1</h2>');
+  h = h.replace(/^# (.+)$/gm,'<h1>$1</h1>');
+  h = h.replace(/^---+$/gm,'<hr>');
+  h = h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  h = h.replace(/\*(.+?)\*/g,'<em>$1</em>');
+  h = h.replace(/`([^`]+)`/g,'<code>$1</code>');
+  h = h.replace(/^[-*] (.+)$/gm,'<li>$1</li>');
+  h = h.replace(/(<li>.*<\/li>)/gs, m => `<ul>${m}</ul>`);
+  const block = /^(<h[1-4]|<ul|<li|<table|<pre|<hr)/;
+  h = h.split('\n').map(l => l.trim() === '' ? '' : block.test(l.trim()) ? l : `<p>${l}</p>`).join('\n');
+  h = h.replace(/<p><\/p>/g,'');
+  return h;
 }
 
-function showGhostText(text) {
-  removeGhostText();
+function renderAIResponse(text, f) {
+  const title = currentLang === 'pt-BR' ? `${f.nome} — Análise Executiva`
+    : currentLang === 'es-ES' ? `${f.nome} — Análisis Ejecutivo`
+    : currentLang === 'zh-CN' ? `${f.nome} — 执行分析`
+    : `${f.nome} — Executive Analysis`;
+
+  editor.innerHTML = `<div class="editor-section" id="doc-title"><h1>${title}</h1></div>` + renderMarkdown(text);
+}
+
+function setEditorEmpty() {
+  const msg = currentLang === 'pt-BR'
+    ? 'Preencha o formulário à esquerda e clique em <strong>Enviar para Análise</strong> para gerar seu relatório executivo.'
+    : 'Complete the form on the left and click <strong>Submit for Analysis</strong> to generate your executive report.';
+  editor.innerHTML = `<div class="doc-empty"><div class="de-icon">&#9670;</div><p>${msg}</p></div>`;
+  editor.contentEditable = 'false';
+}
+
+function setEditorLoading() {
+  const msg = currentLang === 'pt-BR' ? 'Analisando seu negócio...'
+    : currentLang === 'es-ES' ? 'Analizando su negocio...'
+    : currentLang === 'zh-CN' ? '正在分析您的业务...'
+    : 'Analyzing your business...';
+  editor.innerHTML = `<div class="doc-empty"><div class="de-icon" style="animation:spin 1s linear infinite;display:inline-block;">&#8635;</div><p>${msg}</p></div>`;
+  editor.contentEditable = 'false';
+  editor.contentEditable = 'true';
+}
+
+// ── Mermaid graph ─────────────────────────────────────────────────────────────
+async function renderGraph(lang) {
+  const svgId = 'gsv-' + (++graphRenderN);
+  graphContainer.innerHTML = '<span style="font-size:12px;color:var(--text-lo)">Renderizando...</span>';
+
+  try {
+    const { svg } = await mermaid.render(svgId, buildGraphDef(lang));
+    graphContainer.innerHTML = svg;
+    graphRendered = true;
+    graphContainer.querySelectorAll('.node').forEach(n => {
+      n.style.cursor = 'pointer';
+      n.addEventListener('click', () => {
+        const h = editor.querySelector('h2, h1');
+        if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  } catch (err) {
+    console.error('[Mermaid]', err);
+    graphContainer.innerHTML = `<div class="graph-error"><strong>[Erro no diagrama]</strong> ${err.message?.slice(0,80) || ''}</div>`;
+  }
+}
+
+// ── Ghost text engine ─────────────────────────────────────────────────────────
+function getContext() {
+  const sel = window.getSelection();
+  if (!sel.rangeCount) return null;
+  const r = sel.getRangeAt(0).cloneRange();
+  r.selectNodeContents(editor);
+  r.setEnd(sel.getRangeAt(0).endContainer, sel.getRangeAt(0).endOffset);
+  const txt = r.toString();
+  const paras = txt.split(/\n+/).filter(p => p.trim().length > 5);
+  return paras.slice(-2).join('\n');
+}
+
+function showGhost(text) {
+  removeGhost();
   if (!text) return;
-
-  const selection = window.getSelection();
-  if (!selection.rangeCount) return;
-
-  const range = selection.getRangeAt(0).cloneRange();
-  range.collapse(false);
-
-  const ghost = document.createElement('span');
-  ghost.className = 'ghost-text';
-  ghost.id = 'ghost-node';
-  ghost.setAttribute('contenteditable', 'false');
-  ghost.textContent = ' ' + text;
-
-  range.insertNode(ghost);
-
-  // Restore cursor to before the ghost
-  const newRange = document.createRange();
-  newRange.setStartBefore(ghost);
-  newRange.collapse(true);
-  selection.removeAllRanges();
-  selection.addRange(newRange);
-
+  const sel = window.getSelection();
+  if (!sel.rangeCount) return;
+  const r = sel.getRangeAt(0).cloneRange();
+  r.collapse(false);
+  const g = document.createElement('span');
+  g.className = 'ghost-text';
+  g.id = 'ghost-node';
+  g.contentEditable = 'false';
+  g.textContent = ' ' + text;
+  r.insertNode(g);
+  const nr = document.createRange();
+  nr.setStartBefore(g);
+  nr.collapse(true);
+  sel.removeAllRanges();
+  sel.addRange(nr);
   ghostActive = true;
-  ghostHint.style.display = 'block';
+  ghostHintBar.classList.add('visible');
 }
 
-function removeGhostText() {
-  const ghost = document.getElementById('ghost-node');
-  if (ghost) ghost.remove();
+function removeGhost() {
+  const g = document.getElementById('ghost-node');
+  if (g) g.remove();
   ghostActive = false;
-  ghostHint.style.display = 'none';
+  ghostHintBar.classList.remove('visible');
 }
 
-function acceptGhostText() {
-  const ghost = document.getElementById('ghost-node');
-  if (!ghost) return;
-
-  const text = ghost.textContent;
-  const textNode = document.createTextNode(text);
-  ghost.parentNode.replaceChild(textNode, ghost);
-
-  const range = document.createRange();
-  range.setStartAfter(textNode);
-  range.collapse(true);
+function acceptGhost() {
+  const g = document.getElementById('ghost-node');
+  if (!g) return;
+  const txt = g.textContent;
+  const tn = document.createTextNode(txt);
+  g.parentNode.replaceChild(tn, g);
+  const r = document.createRange();
+  r.setStartAfter(tn);
+  r.collapse(true);
   const sel = window.getSelection();
   sel.removeAllRanges();
-  sel.addRange(range);
-
+  sel.addRange(r);
   ghostActive = false;
-  ghostHint.style.display = 'none';
-  addOutputTokens(text.length);
+  ghostHintBar.classList.remove('visible');
+  addTokOut(txt.length);
 }
 
-// Editor input events
+ghostDismiss.addEventListener('click', () => { removeGhost(); if (ghostController) { ghostController.abort(); ghostController = null; } });
+
 editor.addEventListener('keydown', e => {
-  if (e.key === 'Tab' && ghostActive) {
-    e.preventDefault();
-    acceptGhostText();
-    return;
-  }
-  // Any other key: cancel ghost
-  if (e.key !== 'Tab' && e.key !== 'Shift' && e.key !== 'Alt' && e.key !== 'Meta' && e.key !== 'Control') {
-    removeGhostText();
+  if (e.key === 'Tab' && ghostActive) { e.preventDefault(); acceptGhost(); return; }
+  if (!['Tab','Shift','Alt','Meta','Control'].includes(e.key)) {
+    removeGhost();
     if (ghostController) { ghostController.abort(); ghostController = null; }
   }
 });
 
 editor.addEventListener('input', () => {
-  removeGhostText();
-
+  removeGhost();
   if (ghostController) { ghostController.abort(); ghostController = null; }
   clearTimeout(ghostDebounce);
 
   ghostDebounce = setTimeout(async () => {
-    const context = getContextAroundCursor();
+    const context = getContext();
     if (!context || context.trim().length < 20) return;
-
-    const wsDNA = WORKSPACE_DNA[currentWorkspace] || WORKSPACE_DNA.startup;
-    const dna = `${wsDNA.title} — ${wsDNA.domain}`;
-
+    const dna = `${form.nome || 'Empresa'} — Setor: ${form.setor}, Modelo: ${form.modelo}`;
     ghostController = new AbortController();
     ghostSpinner.classList.add('active');
-
     try {
-      const res = await fetch('/api/ghost', {
+      const r = await fetch('/api/ghost', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ context, dna, lang: currentLang }),
         signal: ghostController.signal
       });
-      const data = await res.json();
-      if (data.completion) {
-        showGhostText(data.completion);
-        addInputTokens(context.length);
-      }
-    } catch (err) {
-      if (err.name !== 'AbortError') console.warn('[Ghost] Error:', err.message);
+      const d = await r.json();
+      if (d.completion) { showGhost(d.completion); addTokIn(context.length); }
+    } catch (e) {
+      if (e.name !== 'AbortError') console.warn('[Ghost]', e.message);
     } finally {
       ghostSpinner.classList.remove('active');
     }
   }, 1200);
 });
 
-// Clicking elsewhere removes ghost
-editorWrap.addEventListener('mousedown', e => {
+docBody.addEventListener('mousedown', e => {
   if (e.target.id !== 'ghost-node') {
-    removeGhostText();
+    removeGhost();
     if (ghostController) { ghostController.abort(); ghostController = null; }
   }
 });
 
-// ── Tokenomics ────────────────────────────────────────────────────────────────
-const COST_PER_IN_TOKEN  = 0.10 / 1_000_000;  // $0.10 per 1M input tokens
-const COST_PER_OUT_TOKEN = 0.40 / 1_000_000;  // $0.40 per 1M output tokens
-const CTX_WINDOW         = 32768;
+// ── Language selector ─────────────────────────────────────────────────────────
+langSel.addEventListener('change', () => {
+  currentLang = langSel.value;
+  // Update step labels and instructions dynamically
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const h = document.getElementById('lbl-heading-' + i);
+    const ins = document.getElementById('lbl-instr-' + i);
+    const lbl = document.getElementById('sl-lbl-' + i);
+    const headings = STEP_HEADINGS[currentLang] || STEP_HEADINGS['pt-BR'];
+    const instrs = STEP_INSTRUCTIONS[currentLang] || STEP_INSTRUCTIONS['pt-BR'];
+    const labels = STEP_LABELS[currentLang] || STEP_LABELS['pt-BR'];
+    if (h) h.textContent = headings[i - 1] || '';
+    if (ins) ins.textContent = instrs[i - 1] || '';
+    if (lbl) lbl.textContent = labels[i - 1] || '';
+  }
+  // Update btn labels
+  if (currentStep === TOTAL_STEPS) {
+    btnNext.textContent = currentLang === 'pt-BR' ? 'Enviar para Análise ✦'
+      : currentLang === 'es-ES' ? 'Enviar para Análisis ✦'
+      : currentLang === 'zh-CN' ? '提交分析 ✦'
+      : 'Submit for Analysis ✦';
+  }
+  if (graphRendered) renderGraph(currentLang);
+  setEditorEmpty();
+});
 
-function charsToTokens(chars) { return Math.ceil(chars / 4); }
+// ── Web Speech API ────────────────────────────────────────────────────────────
+speechBtn.addEventListener('click', () => {
+  if (!window.speechSynthesis) {
+    alert('Seu navegador não suporta síntese de voz.');
+    return;
+  }
+  if (speechActive) {
+    speechSynthesis.cancel();
+    speechActive = false;
+    speechBtnLbl.textContent = currentLang === 'pt-BR' ? 'Ouvir' : 'Listen';
+    speechBtn.style.borderColor = '';
+    return;
+  }
 
-function addInputTokens(chars) {
-  sessionTokensIn += charsToTokens(chars);
-  refreshTokenomics();
-}
+  const instrs = STEP_INSTRUCTIONS[currentLang] || STEP_INSTRUCTIONS['pt-BR'];
+  const heading = (STEP_HEADINGS[currentLang] || STEP_HEADINGS['pt-BR'])[currentStep - 1] || '';
+  const text = heading + '. ' + (instrs[currentStep - 1] || '');
 
-function addOutputTokens(chars) {
-  sessionTokensOut += charsToTokens(chars);
-  refreshTokenomics();
-}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = currentLang === 'pt-BR' ? 'pt-BR' : currentLang === 'es-ES' ? 'es-ES' : currentLang === 'zh-CN' ? 'zh-CN' : 'en-US';
+  u.rate = 0.92;
+  u.pitch = 1;
 
-function refreshTokenomics() {
-  const cost = (sessionTokensIn * COST_PER_IN_TOKEN + sessionTokensOut * COST_PER_OUT_TOKEN);
-  const totalTokens = sessionTokensIn + sessionTokensOut;
-  const ctxPct = Math.min(Math.round((totalTokens / CTX_WINDOW) * 100), 100);
+  u.onstart = () => {
+    speechActive = true;
+    speechBtnLbl.textContent = '■ Parar';
+    speechBtn.style.borderColor = 'var(--accent)';
+  };
+  u.onend = u.onerror = () => {
+    speechActive = false;
+    speechBtnLbl.textContent = currentLang === 'pt-BR' ? 'Ouvir' : 'Listen';
+    speechBtn.style.borderColor = '';
+  };
 
-  tokoIn.textContent  = sessionTokensIn.toLocaleString() + ' tok';
-  tokoOut.textContent = sessionTokensOut.toLocaleString() + ' tok';
-  tokoCost.textContent = '$' + cost.toFixed(6);
-  tokoCost.className  = 'toko-value ' + (cost > 0.01 ? 'warn' : 'ok');
-  tokoCtx.textContent = totalTokens.toLocaleString() + ' / 32k';
-  tokoCtx.className   = 'toko-value ' + (ctxPct > 80 ? 'warn' : '');
-  tokoModel.textContent = lastModel;
-}
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+});
 
-// ── Translate Document ────────────────────────────────────────────────────────
+// ── Translate document ────────────────────────────────────────────────────────
 translateBtn.addEventListener('click', async () => {
   const content = editor.innerText;
-  if (!content.trim()) return;
+  if (!content.trim() || content.includes('Preencha') || content.includes('Complete')) return;
 
   translateBtn.disabled = true;
   translateBtn.textContent = '...';
-  addInputTokens(content.length);
+  addTokIn(content.length);
 
   try {
-    const res = await fetch('/api/translate', {
+    const r = await fetch('/api/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content, toLang: currentLang })
     });
-    const data = await res.json();
-    if (data.translated) {
-      // Replace editor content with translated text (plain text → re-populate with structure)
-      const sections = data.translated.split(/\n(?=##)/);
-      let html = '';
-      sections.forEach((block, i) => {
-        const lines = block.trim().split('\n');
-        const heading = lines[0].replace(/^#+\s*/, '');
-        const body = lines.slice(1).join('\n').trim();
-        html += `<div class="editor-section" id="section-${i+1}"><h2>${heading}</h2>${body ? `<p>${body.replace(/\n/g, '<br>')}</p>` : ''}</div>`;
-      });
-      if (html) editor.innerHTML = html;
-      addOutputTokens(data.translated.length);
+    const d = await r.json();
+    if (d.translated) {
+      editor.innerHTML = renderMarkdown(d.translated);
+      addTokOut(d.translated.length);
     }
-  } catch (err) {
-    console.error('[Translate] Error:', err);
+  } catch (e) {
+    console.error('[Translate]', e);
   } finally {
-    const t = i18n[currentLang] || i18n['en-US'];
-    translateBtn.textContent = t.translateBtn || '▶ Translate Doc';
     translateBtn.disabled = false;
+    translateBtn.textContent = currentLang === 'pt-BR' ? '▶ Traduzir Documento'
+      : currentLang === 'es-ES' ? '▶ Traducir Documento'
+      : currentLang === 'zh-CN' ? '▶ 翻译文档'
+      : '▶ Translate Document';
   }
 });
 
-// ── Export Report ─────────────────────────────────────────────────────────────
+// ── Export ────────────────────────────────────────────────────────────────────
 exportBtn.addEventListener('click', () => {
-  const t = i18n[currentLang] || i18n['en-US'];
-  const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
-  const wsDNA = WORKSPACE_DNA[currentWorkspace] || WORKSPACE_DNA.startup;
-  const graphDef = (i18n[currentLang] || i18n['en-US']).graphDef;
-
-  const activeStagePills = [...document.querySelectorAll('.stage-pill.active')]
-    .map(p => '- [x] ' + p.querySelector('span:last-child')?.textContent);
-  const inactivePills = [...document.querySelectorAll('.stage-pill:not(.active)')]
-    .map(p => '- [ ] ' + p.querySelector('span:last-child')?.textContent);
-
-  let md = `# Executive Blueprint Report\n`;
-  md += `**Workspace:** ${wsDNA.title} | **Language:** ${currentLang} | **Generated:** ${now}\n\n`;
-  md += `---\n\n`;
-  md += `## Maturity Checklist\n\n`;
-  md += [...activeStagePills, ...inactivePills].join('\n') + '\n\n';
-  md += `---\n\n`;
-  md += `## Strategic Document\n\n`;
-  md += editor.innerText + '\n\n';
-  md += `---\n\n`;
-  md += `## Process Flow (Mermaid FSM)\n\n`;
-  md += '```mermaid\n' + graphDef + '\n```\n\n';
-  md += `---\n\n`;
-  md += `## Session Tokenomics\n\n`;
-  md += `| Metric | Value |\n|---|---|\n`;
-  md += `| Input Tokens | ${sessionTokensIn.toLocaleString()} |\n`;
-  md += `| Output Tokens | ${sessionTokensOut.toLocaleString()} |\n`;
-  md += `| Estimated Cost | $${(sessionTokensIn * COST_PER_IN_TOKEN + sessionTokensOut * COST_PER_OUT_TOKEN).toFixed(6)} |\n`;
-  md += `| Model | ${lastModel} |\n`;
+  const now = new Date().toISOString().slice(0,19).replace('T',' ');
+  const content = editor.innerText || '(sem conteúdo)';
+  let md = `# ${form.nome || 'Empresa'} — Relatório Executivo\n`;
+  md += `**Gerado em:** ${now} | **Idioma:** ${currentLang}\n\n---\n\n`;
+  md += `## Perfil do Negócio\n\n`;
+  md += `| Campo | Valor |\n|---|---|\n`;
+  md += `| Nome | ${form.nome} |\n`;
+  md += `| Descrição | ${form.desc} |\n`;
+  md += `| Setor | ${form.setor} |\n`;
+  md += `| Modelo | ${form.modelo} |\n`;
+  md += `| Jurídico | ${form.juridico} |\n`;
+  md += `| Equipe | ${form.equipe} |\n`;
+  md += `| Objetivo | ${form.objetivo} |\n`;
+  md += `| Prazo | ${form.prazo} |\n\n---\n\n`;
+  md += `## Análise Executiva\n\n${content}\n\n---\n\n`;
+  md += `## Diagrama de Processo\n\n\`\`\`mermaid\n${buildGraphDef(currentLang)}\n\`\`\`\n\n---\n\n`;
+  md += `## Uso de Tokens\n\n`;
+  const cost = sessionTokIn * 0.10/1e6 + sessionTokOut * 0.40/1e6;
+  md += `| Entrada | Saída | Custo Est. | Modelo |\n|---|---|---|---|\n`;
+  md += `| ${sessionTokIn} tok | ${sessionTokOut} tok | $${cost.toFixed(6)} | ${lastModel} |\n`;
 
   const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href     = url;
-  a.download = `blueprint-${currentWorkspace}-${Date.now()}.md`;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `relatorio-${(form.nome||'empresa').toLowerCase().replace(/\s+/g,'-')}-${Date.now()}.md`;
   a.click();
   URL.revokeObjectURL(url);
 });
 
-// ── Mobile toggle ─────────────────────────────────────────────────────────────
-let mobileShowLeft = false;
+// ── Tokenomics ────────────────────────────────────────────────────────────────
+const CTX = 32768;
+const C_IN = 0.10/1e6, C_OUT = 0.40/1e6;
+function tok(c) { return Math.ceil(c/4); }
+function addTokIn(c)  { sessionTokIn  += tok(c); refreshToko(); }
+function addTokOut(c) { sessionTokOut += tok(c); refreshToko(); }
+function refreshToko() {
+  const cost = sessionTokIn * C_IN + sessionTokOut * C_OUT;
+  const total = sessionTokIn + sessionTokOut;
+  tokoIn.textContent  = sessionTokIn.toLocaleString() + ' tok';
+  tokoOut.textContent = sessionTokOut.toLocaleString() + ' tok';
+  tokoCost.textContent = '$' + cost.toFixed(6);
+  tokoCost.className = 'toko-val ' + (cost > 0.01 ? 'warn' : 'ok');
+  tokoCtx.textContent = total.toLocaleString() + ' / 32k';
+  tokoCtx.className = 'toko-val' + (total / CTX > 0.8 ? ' warn' : '');
+  tokoModel.textContent = lastModel;
+}
 
-mobileToggle.addEventListener('click', () => {
-  mobileShowLeft = !mobileShowLeft;
-  if (mobileShowLeft) {
-    leftPanel.classList.remove('hidden');
-    rightPanel.classList.add('hidden');
-    mobileToggle.textContent = '✕';
-  } else {
-    leftPanel.classList.add('hidden');
-    rightPanel.classList.remove('hidden');
-    mobileToggle.textContent = '⇄';
-  }
-});
-
-// Initial mobile state: hide left panel on small screens
+// ── Mobile ────────────────────────────────────────────────────────────────────
 function checkMobile() {
   if (window.innerWidth <= 768) {
-    leftPanel.classList.add('hidden');
-    rightPanel.classList.remove('hidden');
-    mobileToggle.style.display = 'flex';
-    mobileShowLeft = false;
+    wizard.classList.remove('hidden');
+    docpanel.classList.add('hidden');
+    mtabForm.classList.add('active');
+    mtabDoc.classList.remove('active');
   } else {
-    leftPanel.classList.remove('hidden');
-    rightPanel.classList.remove('hidden');
-    mobileToggle.style.display = 'none';
+    wizard.classList.remove('hidden');
+    docpanel.classList.remove('hidden');
   }
 }
 
-window.addEventListener('resize', checkMobile);
-checkMobile();
+function showMobileDoc() {
+  wizard.classList.add('hidden');
+  docpanel.classList.remove('hidden');
+  mtabForm.classList.remove('active');
+  mtabDoc.classList.add('active');
+}
+
+mtabForm.addEventListener('click', () => {
+  wizard.classList.remove('hidden');
+  docpanel.classList.add('hidden');
+  mtabForm.classList.add('active');
+  mtabDoc.classList.remove('active');
+});
+
+mtabDoc.addEventListener('click', () => {
+  wizard.classList.add('hidden');
+  docpanel.classList.remove('hidden');
+  mtabDoc.classList.add('active');
+  mtabForm.classList.remove('active');
+});
