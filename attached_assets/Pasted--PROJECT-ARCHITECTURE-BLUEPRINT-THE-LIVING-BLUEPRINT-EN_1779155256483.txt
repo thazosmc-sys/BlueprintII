@@ -1,0 +1,29 @@
+[PROJECT ARCHITECTURE BLUEPRINT: THE LIVING BLUEPRINT ENGINE v7.5 - THE PRODUCTION GATEWAY]
+
+Act as a Principal Full-Stack Software Engineer, Elite AI Systems Architect, and Lead UI/UX Product Designer for premium developer tools (like Vercel, Stripe, and Linear). You are going to completely refactor and rewrite `index.html`, `script.js`, and `server.js` to build the bulletproof version of "The Living Blueprint Engine", incorporating all 20 structural security, operational, and commercial mitigations.
+
+Implement the system following these strict technical specifications:
+
+1. THE SIMBIOTIC INTERACTION LAYOUT & WORKSPACE SANDBOXING (index.html):
+- Structure a rigid split-panel viewport (40% width Left, 60% width Right) styled in an Executive Dark Slate theme (#090a0f).
+- TOP BAR: Implement an elegant header containing a multi-tenant Workspace Selector dropdown (e.g., [Workspace: Viceral Store]) and a global Language Selector dropdown supporting 4 languages: Português (pt-BR), Inglês (en-US), Espanhol (es-ES), and Mandarim (zh-CN).
+- LEFT PANEL (The Canvas): Host a dynamic reactive progress bar and a visual process flow graph rendered via Mermaid.js, acting as a Finite State Machine of the business. On mobile devices, add a native "View Toggle" floating button to flip between the Canvas and the Editor seamlessly.
+- RIGHT PANEL (The Notion-Style Editor): A clean, distraction-free document editor. To eliminate the "blank page paradox", it must be pre-populated with active structured markdown placeholders based on the chosen language (e.g., ## 1. Visão Geral do Produto, ## 2. Infraestrutura e Produção, ## 3. Planejamento de Mercado).
+
+2. BIDIRECTIONAL LOGIC & GRAPH SANITIZATION (script.js & index.html):
+- Integrate Mermaid.js inside a robust `try/catch` block. If the AI returns a syntax error inside the graph text string, the JavaScript must intercept the exception, sanitize the structure, and display a user-friendly error placeholder instead of crashing the UI layout.
+- Graph nodes must be interactive: clicking a node (e.g., [Supply Chain DTF]) must invoke `scrollIntoView({ behavior: 'smooth', block: 'center' })` to automatically slide the Right Panel text editor to the exact section ID (`data-node-id`).
+- Add an "Export Executive Report" button in the footer that compiles both the text document and the raw Mermaid chart script into a single downloadable Markdown (.md) or text file.
+
+3. CONTEXTUAL INLINE GHOST-TEXT ENGINE WITH DEBOUNCE (server.js & script.js):
+- Implement an inline prediction framework. As the user types inside the Notion-style document editor, the frontend must apply a 1200ms DEBOUNCE mechanism before issuing the asynchronous fetch to `/api/chat`.
+- To prevent Race Conditions, use the `AbortController` API to immediately cancel any pending HTTP requests if a new keystroke or node selection occurs.
+- The server (using the stable model "gemini-1.5-flash" with strict corporate C-Level persona guidelines, no emojis, strict pt-BR or selected language output) must return a strategic text completion displayed ahead of the cursor as light grey "Ghost Text". Pressing the `Tab` key appends the text to the document.
+
+4. CONTEXT SLIDING WINDOW, SECURITIES, & TOKENOMICS MONITOR (server.js):
+- To prevent token bleeding and handle large documents, the backend must implement a Sliding Window Context: it should only read the baseline DNA parameters and the last two paragraphs where the cursor is located, rather than parsing the entire document on every keystroke.
+- To prevent API key depletion by script attacks, configure a strict backend rate-limiter allowing a maximum of 30 requests per minute per IP address.
+- Add a "Tokenomics & Cost Monitor" footer in the editor tracking prompt efficiency, estimated cent costs, and context window usage in real time.
+- System prompts must be appended at the END of the last user payload on every cycle to force the AI to respect behavioral guardrails and language constraints. If the user shifts the language selector, the backend must trigger a batch translation of the current document state.
+
+Execute this architectural overhaul now. Provide a fully production-ready, clean, integrated codebase with complete logic and zero placeholder shortcuts.

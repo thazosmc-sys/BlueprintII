@@ -3,163 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Executive AI Committee</title>
+  <title>Living Blueprint Engine</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-base:    #0f1117;
-      --bg-panel:   #13151f;
-      --bg-input:   #1a1d27;
-      --bg-card:    #1e2235;
-      --border:     #252840;
-      --border-dim: #1e2235;
-      --accent:     #6366f1;
-      --accent-2:   #8b5cf6;
-      --text-hi:    #f1f5f9;
-      --text-mid:   #94a3b8;
-      --text-lo:    #475569;
-      --green:      #22c55e;
+      --bg:         #090a0f;
+      --bg-panel:   #0d0e16;
+      --bg-card:    #12141e;
+      --bg-input:   #161824;
+      --border:     #1e2030;
+      --border-hi:  #2a2d45;
+      --accent:     #5b5ef4;
+      --accent-2:   #7c3aed;
+      --accent-glow:#5b5ef430;
+      --green:      #10b981;
+      --amber:      #f59e0b;
+      --red:        #ef4444;
+      --text-hi:    #e8eaf0;
+      --text-mid:   #8b90a8;
+      --text-lo:    #3d4060;
+      --ghost:      #3a3f5c;
     }
 
-    html, body {
-      height: 100%;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg-base);
-      color: var(--text-hi);
-      overflow: hidden;
-    }
+    html, body { height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-hi); }
 
-    /* ── APP SHELL ── */
-    .app {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-    }
-
-    /* ── HEADER ── */
-    header {
+    /* ── TOP BAR ── */
+    .top-bar {
+      height: 48px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
       display: flex;
       align-items: center;
+      padding: 0 16px;
       gap: 12px;
+      z-index: 100;
       flex-shrink: 0;
-      z-index: 10;
     }
 
-    .logo {
-      width: 30px;
-      height: 30px;
+    .tb-logo {
+      width: 26px; height: 26px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: #fff;
       flex-shrink: 0;
     }
 
-    header h1 {
-      font-size: 15px;
-      font-weight: 700;
+    .tb-brand { font-size: 13px; font-weight: 700; color: var(--text-hi); white-space: nowrap; letter-spacing: -0.01em; }
+    .tb-brand span { color: var(--text-lo); font-weight: 400; font-size: 11px; margin-left: 4px; }
+
+    .tb-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+
+    .tb-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
       color: var(--text-hi);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    header h1 span {
-      color: var(--text-lo);
-      font-weight: 400;
       font-size: 12px;
-      margin-left: 6px;
+      font-family: inherit;
+      padding: 4px 8px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s;
     }
+    .tb-select:focus { border-color: var(--accent); }
+    .tb-select option { background: var(--bg-card); }
 
-    /* ── MOBILE TABS ── */
-    .mobile-tabs {
-      display: none;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
+    .tb-spacer { flex: 1; }
 
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--text-lo);
-      font-size: 13px;
+    .tb-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
+      color: var(--text-mid);
+      font-size: 11px;
       font-weight: 600;
+      font-family: inherit;
+      padding: 5px 12px;
       cursor: pointer;
       transition: all 0.15s;
-      font-family: inherit;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
     }
+    .tb-btn:hover { border-color: var(--accent); color: var(--text-hi); }
 
-    .tab-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
+    /* ── MAIN ── */
+    .app { display: flex; flex-direction: column; height: 100dvh; }
+    .main { display: flex; flex: 1; overflow: hidden; }
 
-    /* ── MAIN LAYOUT ── */
-    .main {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
-
-    /* ── LEFT PANEL ── */
-    .workspace-panel {
-      width: 360px;
-      min-width: 300px;
+    /* ── LEFT PANEL — 40% ── */
+    .left-panel {
+      width: 40%;
+      min-width: 280px;
       background: var(--bg-panel);
-      border-right: 1px solid var(--border-dim);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       flex-shrink: 0;
     }
 
-    .panel-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0 0 16px;
-    }
-
+    .panel-scroll { flex: 1; overflow-y: auto; }
     .panel-scroll::-webkit-scrollbar { width: 3px; }
-    .panel-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
 
-    /* Progress Bar */
-    .progress-container {
-      padding: 14px 20px 10px;
-      border-bottom: 1px solid var(--border-dim);
+    /* Progress */
+    .progress-wrap {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .progress-header {
+    .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
-    .progress-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-mid);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
-
-    .progress-pct {
-      font-size: 11px;
+    .progress-title {
+      font-size: 10px;
       font-weight: 700;
-      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-lo);
     }
+
+    .progress-pct { font-size: 11px; font-weight: 700; color: var(--accent); }
 
     .progress-track {
-      height: 5px;
+      height: 4px;
       background: var(--bg-card);
       border-radius: 10px;
       overflow: hidden;
@@ -170,667 +144,425 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       border-radius: 10px;
       width: 0%;
-      transition: width 0.35s ease;
+      transition: width 0.4s ease;
     }
 
-    /* Section headers */
-    .section-title {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-lo);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 16px 20px 8px;
-    }
-
-    /* Checklist */
-    .checklist {
-      padding: 0 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-dim);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: border-color 0.15s;
-      user-select: none;
-    }
-
-    .check-item:hover { border-color: var(--accent); }
-
-    .check-item input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .check-item label {
-      font-size: 12px;
-      color: var(--text-mid);
-      cursor: pointer;
-      line-height: 1.3;
-    }
-
-    .check-item.checked label {
-      color: var(--text-lo);
-      text-decoration: line-through;
-    }
-
-    /* Form fields */
-    .form-body {
-      padding: 0 20px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-group > label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-mid);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    textarea,
-    select {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-hi);
-      font-size: 13px;
-      padding: 9px 12px;
-      outline: none;
-      transition: border-color 0.2s;
-      font-family: inherit;
-      resize: vertical;
-      min-height: 38px;
-      -webkit-appearance: none;
-    }
-
-    input[type="text"]:focus,
-    input[type="email"]:focus,
-    textarea:focus,
-    select:focus { border-color: var(--accent); }
-
-    textarea { min-height: 80px; line-height: 1.5; }
-
-    select { cursor: pointer; }
-    select option { background: var(--bg-input); }
-
-    .tag-row {
+    /* Stage pills */
+    .stages {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .tag {
+    .stage-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 4px 11px;
+      padding: 3px 10px;
       font-size: 11px;
-      color: var(--text-mid);
+      color: var(--text-lo);
       cursor: pointer;
       transition: all 0.15s;
       user-select: none;
     }
 
-    .tag.active {
-      background: #312e81;
-      border-color: var(--accent);
-      color: #c7d2fe;
+    .stage-pill .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--text-lo);
+      flex-shrink: 0;
     }
 
-    .submit-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: none;
-      border-radius: 8px;
-      color: #fff;
-      cursor: pointer;
-      font-size: 13px;
+    .stage-pill.active {
+      border-color: var(--accent);
+      color: var(--text-hi);
+    }
+
+    .stage-pill.active .dot { background: var(--green); box-shadow: 0 0 4px var(--green); }
+
+    /* Graph section */
+    .graph-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 6px;
+    }
+
+    .graph-label {
+      font-size: 10px;
       font-weight: 700;
-      padding: 11px;
-      transition: opacity 0.2s, transform 0.1s;
-      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-lo);
+    }
+
+    .graph-refresh {
+      background: none;
+      border: none;
+      color: var(--text-lo);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.15s;
       font-family: inherit;
     }
+    .graph-refresh:hover { color: var(--accent); }
 
-    .submit-btn:hover { opacity: 0.88; }
-    .submit-btn:active { transform: scale(0.98); }
+    #graph-container {
+      padding: 8px 16px 16px;
+      min-height: 200px;
+      overflow: hidden;
+    }
 
-    /* ── RIGHT PANEL ── */
-    .chat-panel {
+    #graph-container svg {
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100%;
+    }
+
+    #graph-container .node { cursor: pointer; }
+    #graph-container .node rect,
+    #graph-container .node polygon,
+    #graph-container .node circle {
+      transition: opacity 0.15s;
+    }
+    #graph-container .node:hover rect,
+    #graph-container .node:hover polygon,
+    #graph-container .node:hover circle { opacity: 0.75; }
+
+    .graph-error {
+      padding: 16px;
+      background: #1a0e0e;
+      border: 1px solid #3d1515;
+      border-radius: 8px;
+      color: #f87171;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── RIGHT PANEL — 60% ── */
+    .right-panel {
       flex: 1;
       display: flex;
       flex-direction: column;
-      background: var(--bg-base);
+      background: var(--bg);
       overflow: hidden;
       min-width: 0;
     }
 
-    .chat-header {
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--border-dim);
+    .editor-toolbar {
+      height: 40px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
+      padding: 0 20px;
       gap: 10px;
       flex-shrink: 0;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 6px var(--green);
-      flex-shrink: 0;
-    }
-
-    .chat-header h2 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-hi);
-      white-space: nowrap;
-    }
-
-    .header-controls {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .model-badge {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 3px 9px;
-      font-size: 10px;
+    .toolbar-label {
+      font-size: 11px;
       color: var(--text-lo);
-      white-space: nowrap;
-    }
-
-    #language-selector {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text-mid);
-      font-size: 11px;
-      padding: 4px 8px;
-      cursor: pointer;
-      outline: none;
-      font-family: inherit;
-      transition: border-color 0.15s;
-      min-width: 0;
-    }
-
-    #language-selector:focus { border-color: var(--accent); }
-
-    .export-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text-mid);
-      font-size: 11px;
       font-weight: 600;
-      padding: 4px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .toolbar-sep { flex: 1; }
+
+    .toolbar-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text-lo);
+      font-size: 11px;
+      font-family: inherit;
+      padding: 3px 9px;
       cursor: pointer;
       transition: all 0.15s;
-      white-space: nowrap;
-      font-family: inherit;
-      letter-spacing: 0.02em;
     }
+    .toolbar-btn:hover { border-color: var(--accent); color: var(--text-hi); }
 
-    .export-btn:hover {
-      border-color: var(--accent);
-      color: var(--text-hi);
-    }
-
-    /* Messages */
-    .chat-messages {
+    /* Editor */
+    .editor-wrap {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 32px 48px;
+      position: relative;
     }
 
-    .chat-messages::-webkit-scrollbar { width: 3px; }
-    .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .editor-wrap::-webkit-scrollbar { width: 4px; }
+    .editor-wrap::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 4px; }
 
-    .message {
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-      max-width: 92%;
-    }
-
-    .message.user { align-self: flex-end; flex-direction: row-reverse; }
-
-    .avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .message.assistant .avatar {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-    }
-
-    .message.user .avatar {
-      background: var(--bg-card);
-      color: var(--text-mid);
-    }
-
-    .bubble {
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      line-height: 1.65;
-      max-width: 100%;
-      word-break: break-word;
-    }
-
-    .message.assistant .bubble {
-      background: var(--bg-input);
-      border: 1px solid var(--border-dim);
-      color: var(--text-hi);
-      border-top-left-radius: 4px;
-    }
-
-    .message.user .bubble {
-      background: #312e81;
-      border: 1px solid #4338ca;
-      color: #e0e7ff;
-      border-top-right-radius: 4px;
-      white-space: pre-wrap;
-    }
-
-    /* Markdown rendering in assistant bubble */
-    .bubble h2, .bubble h3, .bubble h4 {
-      color: var(--text-hi);
-      font-weight: 700;
-      margin: 10px 0 5px;
-      line-height: 1.3;
-    }
-    .bubble h2 { font-size: 14px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
-    .bubble h3 { font-size: 13px; color: #a5b4fc; }
-    .bubble h4 { font-size: 12px; color: var(--text-mid); }
-    .bubble p { margin: 4px 0; }
-    .bubble strong { color: var(--text-hi); font-weight: 700; }
-    .bubble em { color: #c4b5fd; font-style: italic; }
-    .bubble ul, .bubble ol { padding-left: 18px; margin: 4px 0; }
-    .bubble li { margin: 2px 0; }
-    .bubble hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
-    .bubble code {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 11px;
-      font-family: 'Cascadia Code', 'Fira Code', monospace;
-      color: #a5b4fc;
-    }
-    .bubble pre {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      overflow-x: auto;
-      margin: 8px 0;
-    }
-    .bubble pre code {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 11px;
-      color: #c7d2fe;
-    }
-
-    /* Markdown tables */
-    .bubble table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0;
-      font-size: 12px;
-    }
-    .bubble th {
-      background: var(--bg-card);
-      color: var(--text-mid);
-      font-weight: 700;
-      text-align: left;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .bubble td {
-      padding: 6px 10px;
-      border: 1px solid var(--border-dim);
-      color: var(--text-hi);
-      vertical-align: top;
-    }
-    .bubble tr:nth-child(even) td { background: #12141c; }
-
-    /* Typing indicator */
-    .typing .bubble {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      padding: 13px 15px;
-    }
-
-    .dot {
-      width: 5px;
-      height: 5px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: bounce 1.2s infinite;
-    }
-    .dot:nth-child(2) { animation-delay: 0.2s; }
-    .dot:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes bounce {
-      0%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-5px); }
-    }
-
-    /* Empty state */
-    .empty-state {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--text-lo);
-      pointer-events: none;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .empty-state .icon { font-size: 32px; opacity: 0.4; }
-    .empty-state p { font-size: 13px; line-height: 1.5; max-width: 280px; }
-
-    /* Chat input */
-    .chat-input-area {
-      padding: 12px 18px 16px;
-      border-top: 1px solid var(--border-dim);
-      flex-shrink: 0;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      align-items: flex-end;
-    }
-
-    #chat-input {
-      flex: 1;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text-hi);
-      font-size: 13px;
-      padding: 10px 13px;
+    #editor {
+      max-width: 760px;
+      margin: 0 auto;
+      min-height: 100%;
       outline: none;
-      resize: none;
-      font-family: inherit;
-      line-height: 1.5;
-      max-height: 130px;
-      transition: border-color 0.2s;
-      -webkit-appearance: none;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-hi);
+      caret-color: var(--accent);
     }
 
-    #chat-input:focus { border-color: var(--accent); }
+    /* Editor typography */
+    #editor h1 { font-size: 22px; font-weight: 800; color: var(--text-hi); margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; letter-spacing: -0.02em; }
+    #editor h2 { font-size: 17px; font-weight: 700; color: var(--text-hi); margin: 22px 0 8px; letter-spacing: -0.01em; }
+    #editor h3 { font-size: 14px; font-weight: 600; color: #a5b4fc; margin: 16px 0 6px; }
+    #editor p { margin: 4px 0; color: var(--text-mid); }
+    #editor ul, #editor ol { padding-left: 20px; margin: 4px 0; color: var(--text-mid); }
+    #editor li { margin: 2px 0; }
+    #editor strong { color: var(--text-hi); font-weight: 700; }
+    #editor em { color: #c4b5fd; }
+    #editor code { background: #0a0b10; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 12px; color: #a5b4fc; }
+    #editor hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    #editor table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    #editor th { background: var(--bg-card); border: 1px solid var(--border); padding: 7px 12px; color: var(--text-mid); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
+    #editor td { border: 1px solid var(--border); padding: 7px 12px; color: var(--text-hi); vertical-align: top; }
+    #editor tr:nth-child(even) td { background: #0b0c14; }
 
-    .send-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: none;
-      border-radius: 9px;
-      color: #fff;
-      cursor: pointer;
-      font-size: 16px;
-      width: 40px;
-      height: 40px;
+    /* Section anchors */
+    .editor-section { scroll-margin-top: 32px; }
+
+    /* Ghost text */
+    .ghost-text {
+      color: var(--ghost);
+      pointer-events: none;
+      user-select: none;
+      font-style: italic;
+    }
+
+    .ghost-hint {
+      position: fixed;
+      bottom: 44px;
+      right: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--text-lo);
+      display: none;
+      z-index: 50;
+    }
+
+    .ghost-hint kbd {
+      background: var(--bg-input);
+      border: 1px solid var(--border-hi);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 10px;
+      color: var(--text-mid);
+    }
+
+    /* Tokenomics bar */
+    .tokenomics-bar {
+      height: 36px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
-      justify-content: center;
+      padding: 0 20px;
+      gap: 16px;
       flex-shrink: 0;
-      transition: opacity 0.2s;
     }
 
-    .send-btn:hover { opacity: 0.85; }
-    .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    .hint {
+    .toko-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       font-size: 10px;
       color: var(--text-lo);
-      margin-top: 6px;
-      text-align: center;
     }
 
-    /* ── RESPONSIVE: TABLET ── */
-    @media (max-width: 900px) {
-      .workspace-panel { width: 300px; min-width: 260px; }
+    .toko-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .toko-value { font-weight: 700; color: var(--text-mid); font-variant-numeric: tabular-nums; }
+    .toko-value.warn { color: var(--amber); }
+    .toko-value.ok { color: var(--green); }
+
+    .toko-sep { width: 1px; height: 14px; background: var(--border); }
+
+    .toko-model { margin-left: auto; font-size: 10px; color: var(--text-lo); font-style: italic; }
+
+    /* Spinner */
+    .ghost-spinner {
+      display: none;
+      width: 10px; height: 10px;
+      border: 1.5px solid var(--border-hi);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-left: 4px;
+    }
+    .ghost-spinner.active { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── MOBILE TOGGLE ── */
+    .mobile-toggle {
+      display: none;
+      position: fixed;
+      bottom: 60px;
+      right: 16px;
+      z-index: 200;
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: transform 0.15s;
+    }
+    .mobile-toggle:hover { transform: scale(1.08); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .left-panel { width: 100%; border-right: none; position: absolute; top: 48px; left: 0; right: 0; bottom: 0; z-index: 10; }
+      .left-panel.hidden { display: none; }
+      .right-panel.hidden { display: none; }
+      .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+      .editor-wrap { padding: 20px 16px; }
+      #editor { font-size: 15px; }
     }
 
-    /* ── RESPONSIVE: MOBILE ── */
-    @media (max-width: 640px) {
-      html, body { overflow: hidden; }
-
-      header h1 span { display: none; }
-
-      .mobile-tabs { display: flex; }
-
-      .main { flex-direction: column; }
-
-      .workspace-panel {
-        width: 100%;
-        min-width: unset;
-        border-right: none;
-        border-bottom: 1px solid var(--border-dim);
-        flex: 1;
-      }
-
-      .workspace-panel.hidden,
-      .chat-panel.hidden { display: none; }
-
-      .chat-panel { flex: 1; }
-
-      .chat-header { padding: 10px 14px; flex-wrap: wrap; gap: 6px; }
-      .model-badge { display: none; }
-
-      .header-controls { gap: 6px; }
-      #language-selector { font-size: 10px; padding: 3px 6px; }
-      .export-btn { font-size: 10px; padding: 3px 8px; }
-
-      .bubble { font-size: 13px; }
-      .bubble table { font-size: 11px; }
-
-      .form-body { padding: 0 14px 8px; }
-      .section-title { padding: 12px 14px 6px; }
-      .progress-container { padding: 12px 14px 8px; }
-      .checklist { padding: 0 14px; }
-
-      input[type="text"],
-      input[type="email"],
-      textarea,
-      select {
-        font-size: 16px;
-        min-height: 44px;
-      }
-
-      textarea { font-size: 16px; }
-
-      .submit-btn { padding: 13px; font-size: 14px; min-height: 46px; }
-
-      .chat-messages { padding: 14px 12px; gap: 12px; }
-      .chat-input-area { padding: 10px 12px 14px; }
-      #chat-input { font-size: 16px; }
-
-      .tag { padding: 6px 13px; font-size: 12px; }
+    @media (max-width: 480px) {
+      .tb-brand span { display: none; }
+      .tb-btn { font-size: 10px; padding: 4px 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="logo">&#x25C6;</div>
-      <h1 data-i18n="headerTitle">Executive AI Committee <span data-i18n="headerSub">powered by Gemini</span></h1>
-    </header>
+<div class="app">
 
-    <div class="mobile-tabs">
-      <button class="tab-btn active" id="tab-workspace" data-i18n="tabWorkspace">Workspace</button>
-      <button class="tab-btn" id="tab-chat" data-i18n="tabChat">Assistant</button>
-    </div>
+  <!-- ── TOP BAR ── -->
+  <header class="top-bar">
+    <div class="tb-logo">&#9670;</div>
+    <span class="tb-brand" data-i18n="brand">Living Blueprint <span data-i18n="brandSub">Engine</span></span>
+    <div class="tb-divider"></div>
+    <select class="tb-select" id="workspace-selector">
+      <option value="startup" data-i18n-opt="wsStartup">Workspace: Startup Incubation</option>
+      <option value="ecommerce" data-i18n-opt="wsEcommerce">Workspace: E-Commerce Venture</option>
+      <option value="saas" data-i18n-opt="wsSaaS">Workspace: SaaS Platform</option>
+      <option value="fintech" data-i18n-opt="wsFintech">Workspace: FinTech Solution</option>
+    </select>
+    <div class="tb-spacer"></div>
+    <select class="tb-select" id="language-selector">
+      <option value="pt-BR">PT-BR</option>
+      <option value="en-US" selected>EN-US</option>
+      <option value="es-ES">ES</option>
+      <option value="zh-CN">ZH-CN</option>
+    </select>
+    <button class="tb-btn" id="export-btn" data-i18n="exportBtn">&#8595; Export Report</button>
+  </header>
 
-    <div class="main">
-      <!-- ── LEFT PANEL ── -->
-      <aside class="workspace-panel" id="panel-workspace">
-        <div class="panel-scroll">
+  <!-- ── MAIN ── -->
+  <div class="main">
 
-          <!-- Progress Bar -->
-          <div class="progress-container">
-            <div class="progress-header">
-              <span class="progress-label" data-i18n="progressLabel">Validation Progress</span>
-              <span class="progress-pct" id="progress-pct">0%</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
+    <!-- ── LEFT PANEL ── -->
+    <aside class="left-panel" id="left-panel">
+      <div class="panel-scroll">
+
+        <!-- Progress -->
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span class="progress-title" data-i18n="progressTitle">Maturity Index</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
           </div>
-
-          <!-- Checklist -->
-          <div class="section-title" data-i18n="checklistTitle">Validation Checklist</div>
-          <div class="checklist" id="checklist">
-            <label class="check-item" id="ci-0">
-              <input type="checkbox" data-check="0" />
-              <span data-i18n="check0">Legal Definition &amp; Business Classification</span>
-            </label>
-            <label class="check-item" id="ci-1">
-              <input type="checkbox" data-check="1" />
-              <span data-i18n="check1">Financial Structure &amp; Margins</span>
-            </label>
-            <label class="check-item" id="ci-2">
-              <input type="checkbox" data-check="2" />
-              <span data-i18n="check2">Technology Infrastructure Architecture</span>
-            </label>
-            <label class="check-item" id="ci-3">
-              <input type="checkbox" data-check="3" />
-              <span data-i18n="check3">Go-To-Market Planning</span>
-            </label>
-            <label class="check-item" id="ci-4">
-              <input type="checkbox" data-check="4" />
-              <span data-i18n="check4">Service &amp; Support Guardrails</span>
-            </label>
-          </div>
-
-          <!-- Workspace Form -->
-          <div class="section-title" data-i18n="workspaceTitle">Business Profile</div>
-          <form class="form-body" id="workspace-form">
-            <div class="form-group">
-              <label for="project-name" data-i18n="labelProject">Project Name</label>
-              <input type="text" id="project-name" data-i18n-ph="phProject" placeholder="e.g. FinTech B2B Platform" />
-            </div>
-            <div class="form-group">
-              <label for="owner-email" data-i18n="labelEmail">Owner Email</label>
-              <input type="email" id="owner-email" data-i18n-ph="phEmail" placeholder="ceo@company.com" />
-            </div>
-            <div class="form-group">
-              <label for="description" data-i18n="labelDesc">Business Description</label>
-              <textarea id="description" data-i18n-ph="phDesc" placeholder="Describe your business model, target market, and core value proposition..."></textarea>
-            </div>
-            <div class="form-group">
-              <label for="priority" data-i18n="labelPriority">Priority Level</label>
-              <select id="priority">
-                <option value="" data-i18n="prioNone">Select priority</option>
-                <option value="low" data-i18n="prioLow">Low</option>
-                <option value="medium" data-i18n="prioMed">Medium</option>
-                <option value="high" data-i18n="prioHigh">High</option>
-                <option value="critical" data-i18n="prioCrit">Critical</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label data-i18n="labelTags">Domain Tags</label>
-              <div class="tag-row" id="tags">
-                <span class="tag" data-tag="legal" data-i18n="tagLegal">Legal</span>
-                <span class="tag" data-tag="finance" data-i18n="tagFinance">Finance</span>
-                <span class="tag" data-tag="tech" data-i18n="tagTech">Technology</span>
-                <span class="tag" data-tag="marketing" data-i18n="tagMarketing">Marketing</span>
-                <span class="tag" data-tag="operations" data-i18n="tagOps">Operations</span>
-                <span class="tag" data-tag="hr" data-i18n="tagHR">HR</span>
-              </div>
-            </div>
-            <button type="submit" class="submit-btn" data-i18n="submitBtn">Submit for Executive Analysis ↗</button>
-          </form>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         </div>
-      </aside>
 
-      <!-- ── RIGHT PANEL ── -->
-      <section class="chat-panel" id="panel-chat">
-        <div class="chat-header">
-          <div class="status-dot"></div>
-          <h2 data-i18n="chatTitle">Executive Committee</h2>
-          <div class="header-controls">
-            <select id="language-selector">
-              <option value="pt-BR">PT-BR</option>
-              <option value="en-US" selected>EN-US</option>
-              <option value="es-ES">ES</option>
-              <option value="zh-CN">ZH-CN</option>
-            </select>
-            <button class="export-btn" id="export-btn" data-i18n="exportBtn">Export Report</button>
-            <span class="model-badge">gemini-2.0-flash</span>
+        <!-- Stage Pills -->
+        <div class="stages" id="stages">
+          <div class="stage-pill" data-stage="0" data-section="section-1">
+            <span class="dot"></span><span data-i18n="stage0">Ideation</span>
+          </div>
+          <div class="stage-pill" data-stage="1" data-section="section-2">
+            <span class="dot"></span><span data-i18n="stage1">Legal</span>
+          </div>
+          <div class="stage-pill" data-stage="2" data-section="section-3">
+            <span class="dot"></span><span data-i18n="stage2">Infrastructure</span>
+          </div>
+          <div class="stage-pill" data-stage="3" data-section="section-4">
+            <span class="dot"></span><span data-i18n="stage3">Product</span>
+          </div>
+          <div class="stage-pill" data-stage="4" data-section="section-5">
+            <span class="dot"></span><span data-i18n="stage4">Market</span>
+          </div>
+          <div class="stage-pill" data-stage="5" data-section="section-6">
+            <span class="dot"></span><span data-i18n="stage5">Operations</span>
+          </div>
+          <div class="stage-pill" data-stage="6" data-section="section-7">
+            <span class="dot"></span><span data-i18n="stage6">Expansion</span>
           </div>
         </div>
 
-        <div class="chat-messages" id="chat-messages">
-          <div class="empty-state" id="empty-state">
-            <div class="icon">&#9670;</div>
-            <p data-i18n="emptyState">Submit your business profile or type a question to engage the Executive Committee.</p>
-          </div>
+        <!-- Mermaid Graph -->
+        <div class="graph-header">
+          <span class="graph-label" data-i18n="graphLabel">Process Flow — FSM</span>
+          <button class="graph-refresh" id="graph-refresh-btn" title="Re-render graph">&#8635;</button>
+        </div>
+        <div id="graph-container">
+          <div style="color:var(--text-lo);font-size:12px;padding:8px 0;">Rendering graph...</div>
         </div>
 
-        <div class="chat-input-area">
-          <div class="input-row">
-            <textarea id="chat-input" rows="1" data-i18n-ph="chatPh" placeholder="Enter your consultation query..."></textarea>
-            <button class="send-btn" id="send-btn" title="Send">&#10148;</button>
-          </div>
-          <p class="hint" data-i18n="hint">Enter to send &middot; Shift+Enter for new line</p>
+      </div>
+    </aside>
+
+    <!-- ── RIGHT PANEL ── -->
+    <section class="right-panel" id="right-panel">
+
+      <div class="editor-toolbar">
+        <span class="toolbar-label" data-i18n="editorLabel">Strategic Document</span>
+        <div class="toolbar-sep"></div>
+        <span class="ghost-spinner" id="ghost-spinner"></span>
+        <button class="toolbar-btn" id="translate-btn" data-i18n="translateBtn">&#9654; Translate Doc</button>
+      </div>
+
+      <div class="editor-wrap" id="editor-wrap">
+        <div id="editor" contenteditable="true" spellcheck="false"></div>
+      </div>
+
+      <div class="tokenomics-bar">
+        <div class="toko-item">
+          <span class="toko-label" data-i18n="tokoIn">IN</span>
+          <span class="toko-value" id="toko-in">0 tok</span>
         </div>
-      </section>
-    </div>
+        <div class="toko-sep"></div>
+        <div class="toko-item">
+          <span class="toko-label" data-i18n="tokoOut">OUT</span>
+          <span class="toko-value" id="toko-out">0 tok</span>
+        </div>
+        <div class="toko-sep"></div>
+        <div class="toko-item">
+          <span class="toko-label" data-i18n="tokoCost">EST. COST</span>
+          <span class="toko-value ok" id="toko-cost">$0.000000</span>
+        </div>
+        <div class="toko-sep"></div>
+        <div class="toko-item">
+          <span class="toko-label" data-i18n="tokoCtx">CTX WINDOW</span>
+          <span class="toko-value" id="toko-ctx">0 / 32k</span>
+        </div>
+        <span class="toko-model" id="toko-model">gemini-2.0-flash</span>
+      </div>
+
+    </section>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Ghost hint -->
+  <div class="ghost-hint" id="ghost-hint"><kbd>Tab</kbd> <span data-i18n="ghostHint">to accept suggestion</span></div>
+
+  <!-- Mobile toggle -->
+  <button class="mobile-toggle" id="mobile-toggle" title="Toggle view">&#8644;</button>
+
+</div>
+<script src="script.js"></script>
 </body>
 </html>
