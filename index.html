@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workspace Assistant</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #1a1d27;
+      border-bottom: 1px solid #2d3148;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header .logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    header span {
+      font-size: 12px;
+      color: #64748b;
+      margin-left: auto;
+    }
+
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── Left Panel: Workspace Form ── */
+    .workspace-panel {
+      width: 380px;
+      min-width: 320px;
+      background: #13151f;
+      border-right: 1px solid #1e2235;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .panel-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #1e2235;
+    }
+
+    .panel-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .form-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 14px;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #6366f1;
+    }
+
+    textarea { min-height: 90px; }
+
+    select option { background: #1a1d27; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: #1e2235;
+      border: 1px solid #2d3148;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .tag.active {
+      background: #4f46e5;
+      border-color: #6366f1;
+      color: #fff;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px;
+      transition: opacity 0.2s;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover { opacity: 0.88; }
+
+    /* ── Right Panel: Chat ── */
+    .chat-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #0f1117;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid #1e2235;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-header .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    .chat-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .chat-header .model-badge {
+      margin-left: auto;
+      background: #1e2235;
+      border: 1px solid #2d3148;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-track { background: transparent; }
+    .chat-messages::-webkit-scrollbar-thumb { background: #2d3148; border-radius: 4px; }
+
+    .message {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      max-width: 88%;
+    }
+
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .message.assistant .avatar {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+    }
+
+    .message.user .avatar {
+      background: #1e2235;
+      color: #94a3b8;
+    }
+
+    .bubble {
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 100%;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .message.assistant .bubble {
+      background: #1a1d27;
+      border: 1px solid #1e2235;
+      color: #e2e8f0;
+      border-top-left-radius: 4px;
+    }
+
+    .message.user .bubble {
+      background: #4f46e5;
+      color: #fff;
+      border-top-right-radius: 4px;
+    }
+
+    .typing .bubble {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 14px 16px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: #6366f1;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+    }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #334155;
+      pointer-events: none;
+    }
+
+    .empty-state .icon { font-size: 40px; }
+    .empty-state p { font-size: 14px; }
+
+    /* Chat input */
+    .chat-input-area {
+      padding: 16px 24px 20px;
+      border-top: 1px solid #1e2235;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    #chat-input {
+      flex: 1;
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 14px;
+      padding: 11px 14px;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+      line-height: 1.5;
+      max-height: 140px;
+      transition: border-color 0.2s;
+    }
+
+    #chat-input:focus { border-color: #6366f1; }
+
+    .send-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+
+    .send-btn:hover { opacity: 0.85; }
+    .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .hint {
+      font-size: 11px;
+      color: #334155;
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">✦</div>
+    <h1>AI Workspace Assistant</h1>
+    <span>Powered by Gemini</span>
+  </header>
+
+  <div class="main">
+    <!-- Left: Workspace Form -->
+    <aside class="workspace-panel">
+      <div class="panel-header">
+        <h2>Workspace</h2>
+      </div>
+      <form class="form-body" id="workspace-form">
+        <div class="form-group">
+          <label for="project-name">Project Name</label>
+          <input type="text" id="project-name" placeholder="e.g. Customer Portal Redesign" />
+        </div>
+
+        <div class="form-group">
+          <label for="owner-email">Owner Email</label>
+          <input type="email" id="owner-email" placeholder="you@company.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Briefly describe the project or task…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <select id="priority">
+            <option value="">Select priority</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tags</label>
+          <div class="tag-row" id="tags">
+            <span class="tag" data-tag="design">Design</span>
+            <span class="tag" data-tag="backend">Backend</span>
+            <span class="tag" data-tag="frontend">Frontend</span>
+            <span class="tag" data-tag="data">Data</span>
+            <span class="tag" data-tag="devops">DevOps</span>
+            <span class="tag" data-tag="ai">AI</span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Send to Assistant ↗</button>
+      </form>
+    </aside>
+
+    <!-- Right: Chat Panel -->
+    <section class="chat-panel">
+      <div class="chat-header">
+        <div class="status-dot"></div>
+        <h2>Assistant</h2>
+        <span class="model-badge">gemini-2.0-flash</span>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="empty-state" id="empty-state">
+          <div class="icon">💬</div>
+          <p>Ask a question or submit the workspace form to get started.</p>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-row">
+          <textarea id="chat-input" rows="1" placeholder="Type a message…"></textarea>
+          <button class="send-btn" id="send-btn" title="Send">➤</button>
+        </div>
+        <p class="hint">Press Enter to send · Shift+Enter for new line</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
