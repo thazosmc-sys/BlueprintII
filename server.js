@@ -114,9 +114,22 @@ app.post('/api/chat', async (req, res) => {
     });
     res.json({ reply: text, model });
   } catch (err) {
+    console.error('DEBUG ERROR:', err.message);
     const isQuota = /429|quota|RESOURCE_EXHAUSTED/i.test(err.message);
-    if (isQuota) return res.status(429).json({ error: QUOTA_MSG, quota: true });
-    res.status(502).json({ error: err.message });
+    if (isQuota) return res.status(429).json({
+      error: true,
+      quota: true,
+      message: err.message,
+      status: err.status || 429,
+      code: err.code || 'RESOURCE_EXHAUSTED',
+      userMessage: QUOTA_MSG
+    });
+    res.status(500).json({
+      error: true,
+      message: err.message,
+      status: err.status || null,
+      code: err.code || null
+    });
   }
 });
 
