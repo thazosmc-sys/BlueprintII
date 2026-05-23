@@ -6,6 +6,9 @@ const rateLimit = require('express-rate-limit');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust Replit's reverse proxy so express-rate-limit reads the real client IP
+app.set('trust proxy', 1);
+
 app.use(express.json({ limit: '2mb' }));
 app.use(express.static(path.join(__dirname)));
 
@@ -20,8 +23,14 @@ const apiLimiter = rateLimit({
 
 app.use('/api/', apiLimiter);
 
-// ── Model Fallback Chain ──────────────────────────────────────────────────────
-const MODELS = ['gemini-1.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+// ── Model Fallback Chain (widest quota coverage) ──────────────────────────────
+// Each model has an independent quota bucket on the free tier
+const MODELS = [
+  'gemini-1.5-flash',        // Primary — stable, 15 RPM free
+  'gemini-1.5-flash-8b',     // Smaller, separate quota bucket
+  'gemini-2.0-flash',        // Fallback
+  'gemini-2.0-flash-lite',   // Last resort
+];
 
 const QUOTA_MSG = '[AVISO DO COMITÊ] O volume de análises simultâneas está muito alto neste momento. Nossos diretores virtuais estão processando os dados e retornarão em 1 minuto. Por favor, aguarde ou tente clicar em \'Refazer Análise\' novamente.';
 
@@ -58,6 +67,7 @@ async function callGemini(apiKey, body) {
       const isOverload = code === 503 || res.status === 503;
       if (!isQuota && !isOverload) break;
       console.warn(`[API] Quota/overload on ${model}, falling back...`);
+      await new Promise(r => setTimeout(r, 1500)); // brief pause before next model
     } catch (err) {
       lastErr = err.message;
       console.error(`[NETWORK ERROR] model=${model} err=${err.message}`);
