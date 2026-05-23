@@ -25,12 +25,7 @@ app.use('/api/', apiLimiter);
 
 // ── Model Fallback Chain (widest quota coverage) ──────────────────────────────
 // Each model has an independent quota bucket on the free tier
-const MODELS = [
-  'gemini-1.5-flash',        // Primary — stable, 15 RPM free
-  'gemini-1.5-flash-8b',     // Smaller, separate quota bucket
-  'gemini-2.0-flash',        // Fallback
-  'gemini-2.0-flash-lite',   // Last resort
-];
+const MODELS = ['gemini-2.0-flash', 'gemini-2.0-flash-lite'];
 
 const QUOTA_MSG = '[AVISO DO COMITÊ] O volume de análises simultâneas está muito alto neste momento. Nossos diretores virtuais estão processando os dados e retornarão em 1 minuto. Por favor, aguarde ou tente clicar em \'Refazer Análise\' novamente.';
 
