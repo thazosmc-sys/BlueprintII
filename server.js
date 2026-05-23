@@ -91,8 +91,8 @@ Write in ${langLabel}. No emojis. Clinical business register only.`;
 
 // ── POST /api/chat ────────────────────────────────────────────────────────────
 app.post('/api/chat', async (req, res) => {
-  const apiKey = process.env['GOOGLE_API_KEY_BLUEPRINT_II_'];
-  if (!apiKey) return res.status(500).json({ error: 'GOOGLE_API_KEY_BLUEPRINT_II_ not configured.' });
+  const apiKey = process.env['API_BLUEPRINT_'];
+  if (!apiKey) return res.status(500).json({ error: 'API_BLUEPRINT_ not configured.' });
 
   const { message, history = [], lang = 'en-US' } = req.body;
   if (!message || typeof message !== 'string') return res.status(400).json({ error: 'Invalid message.' });
@@ -135,8 +135,8 @@ app.post('/api/chat', async (req, res) => {
 
 // ── POST /api/ghost — Inline ghost text completion ────────────────────────────
 app.post('/api/ghost', async (req, res) => {
-  const apiKey = process.env['GOOGLE_API_KEY_BLUEPRINT_II_'];
-  if (!apiKey) return res.status(500).json({ error: 'GOOGLE_API_KEY_BLUEPRINT_II_ not configured.' });
+  const apiKey = process.env['API_BLUEPRINT_'];
+  if (!apiKey) return res.status(500).json({ error: 'API_BLUEPRINT_ not configured.' });
 
   // Sliding window: receive only last 2 paragraphs + DNA
   const { dna = '', context = '', lang = 'en-US' } = req.body;
@@ -160,8 +160,8 @@ app.post('/api/ghost', async (req, res) => {
 
 // ── POST /api/translate — Batch document translation ─────────────────────────
 app.post('/api/translate', async (req, res) => {
-  const apiKey = process.env['GOOGLE_API_KEY_BLUEPRINT_II_'];
-  if (!apiKey) return res.status(500).json({ error: 'GOOGLE_API_KEY_BLUEPRINT_II_ not configured.' });
+  const apiKey = process.env['API_BLUEPRINT_'];
+  if (!apiKey) return res.status(500).json({ error: 'API_BLUEPRINT_ not configured.' });
 
   const { content = '', toLang = 'en-US' } = req.body;
   if (!content.trim()) return res.json({ translated: '' });
